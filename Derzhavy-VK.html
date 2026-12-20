@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#101923">
+<title>Державы — глобальная стратегия</title>
+<!-- VK Bridge · Игры ВКонтакте -->
+<script>
+const sdkLoaded=new Promise(resolve=>{
+ if(window.vkBridge){resolve(true);return}
+ if(!/^https?:$/.test(location.protocol)){resolve(false);return}
+ const script=document.createElement('script');
+ script.async=true;
+ script.src='https://cdn.jsdelivr.net/npm/@vkontakte/vk-bridge@3.1.0/dist/browser.min.js';
+ const timeout=setTimeout(()=>resolve(false),15000);
+ script.onload=()=>{clearTimeout(timeout);resolve(!!window.vkBridge)};
+ script.onerror=()=>{clearTimeout(timeout);resolve(false)};
+ document.head.appendChild(script)
+});
+</script>
+<style>
+:root{color-scheme:dark;--bg:#101b27;--deep:#0b121b;--ink:#f4eedf;--muted:#b4bfca;--brass:#dfbd78;--gold:#f2d296;--edge:#73674e;--line:#ffffff21;--ok:#86d7a9;--bad:#ff9183;--bar:74px;--pad:clamp(18px,2.25vw,42px);--panel:clamp(322px,24vw,375px);--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#142b40;color:var(--ink);font:16px var(--sans);overscroll-behavior:none}
+body{position:fixed;inset:0;touch-action:manipulation}
+button,select{font:inherit;color:inherit;border:1px solid transparent;cursor:pointer;touch-action:manipulation;background:none;border-radius:4px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 11px;transition:background .14s,color .14s,border-color .14s;line-height:1.22}
+button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{cursor:default;opacity:.48}
+svg{display:block;flex-shrink:0;pointer-events:none}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:normal}
+b,strong{font-weight:600}small,.small{font-size:13px;line-height:1.4;color:var(--muted)}
+em{color:var(--gold);font-style:normal}
+.good{color:var(--ok)!important}.bad{color:var(--bad)!important}.muted{color:var(--muted)}
+[hidden]{display:none!important}
+#world{position:absolute;inset:var(--bar) 0 0;width:100%;height:calc(100% - var(--bar));touch-action:none;cursor:grab;outline:0}
+#shade{position:absolute;inset:var(--bar) 0 0;pointer-events:none;background:radial-gradient(ellipse 92% 89% at 55% 44%,transparent 49%,#010b1759 100%);box-shadow:inset 0 0 60px #040c1880}
+#header{position:absolute;inset:0 0 auto;height:var(--bar);background:linear-gradient(180deg,#1c2834,#0f1823 88%);border-bottom:1px solid #99805a;box-shadow:0 2px #0a101a,0 4px 22px #0008;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);gap:12px}
+#brand{display:flex;align-items:center;gap:14px;color:var(--gold);font:600 25px var(--serif);letter-spacing:4px;white-space:nowrap;text-shadow:0 2px 3px #000}
+#brand>svg{width:53px;height:53px}
+#tools,.date,.row,.mapTabs,.pair,.iconText,.line,.heading,.buttons,.stat,.around,.resource,.turn{display:flex;align-items:center}
+.row,.pair{gap:10px}.iconText{gap:8px}.line,.heading,.around,.stat{justify-content:space-between;gap:8px}
+.date{gap:10px;font-size:16px;white-space:nowrap;letter-spacing:.4px;font-family:var(--serif);font-weight:bold}
+.date svg,.stat svg,.texticon,.heading svg,.resource svg,.date .ic{color:var(--brass)}
+.divider{width:1px;height:29px;margin:0 12px;background:var(--line)}
+#tools button,.square,.bare{padding:0;width:42px;height:42px;flex-shrink:0;color:#ded9ca}
+.mapTabs{gap:2px;padding:4px;border:1px solid #49515a;background:#0b131dd4;border-radius:6px;box-shadow:inset 0 1px 5px #0005}
+.mapTabs button{font-size:15px;font-weight:500;padding:0 17px;min-height:36px;color:#c5cbd2}
+.mapTabs .active,.seg .active{color:var(--gold);background:linear-gradient(#4b4435,#342f28);border-color:#967947;box-shadow:inset 0 0 10px #bf914318}
+#panel,.box,.float{background:linear-gradient(112deg,#1b2936,#111d29 45%,#101924);border:1px solid var(--edge);border-radius:7px;box-shadow:0 12px 42px #02081099,0 0 0 3px #0a131eb3,inset 0 1px #ffffff12}
+#panel{width:var(--panel);position:absolute;top:calc(50% + var(--bar)/2);transform:translateY(-50%);left:var(--pad);overflow:hidden;max-height:calc(100% - var(--bar) - 36px);display:flex;flex-direction:column;z-index:3}
+.scroll{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9e895c66 transparent;min-height:0}
+#portrait{height:clamp(138px,20vh,226px);position:relative;overflow:hidden;background:#314454;}
+#portrait>svg{height:100%;width:100%}
+#portrait:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 30px #0b172668;background:linear-gradient(transparent 70%,#13202c)}
+#choice{padding:0 22px 18px;background:linear-gradient(#13202c,#111b27)}
+#choice .around{position:relative;padding-top:3px}
+#choice h1{font-size:clamp(29px,2.3vw,35px);color:#fff3d9;letter-spacing:.3px}
+#choice .bare{color:var(--brass);width:35px;height:38px;min-height:38px;border:1px solid #9e895655}
+.sub{text-align:center;color:#c1cbd4;font-size:14px;margin:5px 0 14px}
+.flourish{height:1px;position:relative;background:linear-gradient(90deg,transparent,#8a754d 38%,#c19f5d 50%,#8a754d 62%,transparent);margin:17px 0 12px}
+.flourish:before,.flourish:after{content:'';position:absolute;top:50%;left:50%;width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);background:#13202c;border:1px solid var(--brass);box-shadow:0 0 0 3px #13202c}
+.flourish:after{width:3px;height:3px;box-shadow:none;background:var(--brass);border:none}
+.stat{height:clamp(36px,4.7vh,47px);font-size:15px;color:#cbd2d8}
+.stat+.stat{border-top:1px solid #bacde415}.stat b{font-size:16px;color:#f6f2e9;font-variant-numeric:tabular-nums}
+.stat .iconText{gap:12px}
+#bonus{padding:12px;display:flex;gap:13px;align-items:center;background:linear-gradient(100deg,#b99a5520,#bfa46c08);border:1px solid #a68e5a55;border-radius:4px;margin:14px 0 19px;color:var(--gold)}
+#bonus strong{font-size:16px}#bonus p{font-size:14px;margin-top:4px}
+.primary,.secondary,.danger,.soft{border:1px solid #5a6266;background:linear-gradient(#29394a,#1d2b3b);box-shadow:inset 0 1px #ffffff0c,0 2px 5px #03090f40;font-weight:500;color:#f6f1e8;min-height:42px;font-size:15px}
+.primary{background:linear-gradient(#f6d797 0,#e4bc75 50%,#cd9951);border:1px solid #f9de9d;color:#251d14;box-shadow:inset 0 0 0 2px #ad773977,0 2px 8px #0005;font-weight:700}
+.danger{color:#ffc3b4;border-color:#96514c;background:linear-gradient(#593234,#42252a)}
+.soft{background:#abbcd509;border-color:#abbcd535;color:#d9dfe6}
+.wide{width:100%}
+#choice .primary{height:51px;font-size:18px;letter-spacing:.3px}
+#choice .listBtn{margin-top:8px;font-size:15px;min-height:36px;color:#d0d6dc}
+.listBtn small{font-size:13px;color:var(--brass);padding:1px 6px;border-radius:3px;background:#bda67517}
+#hint,#controls,#help,#legend,#maptop,#hud,#feed,#toolbar,#toast,#tip,#compass{position:absolute;z-index:2}
+#hint{bottom:26px;left:calc(50% + var(--panel)/2);transform:translateX(-50%);background:linear-gradient(90deg,transparent,#07111dda 14%,#07111dda 86%,transparent);font-size:15px;color:#f2e7d0;display:flex;align-items:center;gap:10px;text-shadow:0 1px 2px black;white-space:nowrap;padding:13px 50px;pointer-events:none}
+#hint svg{color:var(--gold)}
+#controls{right:var(--pad);bottom:26px;overflow:hidden;display:grid;border-radius:5px}
+#controls button{min-height:44px;width:46px;color:#eee4cf;border-radius:0}
+#controls button+button{border-top:1px solid #8b805e77}
+#help{bottom:26px;left:var(--pad);color:#e3dccb;font-size:14px;gap:10px;min-height:43px;padding:0 15px}
+#compass{right:calc(var(--pad) - 6px);top:calc(var(--bar) + 20px);pointer-events:none;opacity:.9;filter:drop-shadow(0 2px 3px #040c18aa)}
+#legend{top:calc(var(--bar) + 17px);left:50%;transform:translateX(-50%);padding:10px 14px;min-width:240px;text-align:center;background:#101b28ef}
+#legend .scale{height:6px;border-radius:2px;margin:5px 0}
+#layer{position:absolute;inset:0;z-index:10;background:#030b17ac;backdrop-filter:blur(4px);padding:14px;display:flex;align-items:center;justify-content:center}
+.box{max-width:490px;width:100%;max-height:95%;display:flex;flex-direction:column}
+.heading{min-height:61px;padding:8px 16px 8px 20px;border-bottom:1px solid #9a815861;background:linear-gradient(90deg,#40536445,transparent);flex-shrink:0}
+.heading h2{font-size:23px;color:#fae7bf;display:flex;align-items:center;gap:9px}
+.inner{padding:18px 20px}.inner p{line-height:1.5;margin:0 0 12px;font-size:15px;color:#cbd4dc}
+.stack{display:grid;gap:10px}.stack button{width:100%;min-width:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#tip{background:#0b1422ef;pointer-events:none;border:1px solid #a48958;box-shadow:0 5px 20px #0006;padding:10px 13px;font-size:14px;border-radius:4px}
+#toast{bottom:95px;left:50%;transform:translateX(-50%);background:#111e2bf8;border:1px solid #a48958;border-radius:5px;color:#ffedc9;padding:14px 20px;max-width:90%;box-shadow:0 7px 28px #0008;z-index:15;width:max-content;pointer-events:none;font-size:15px;text-align:center}
+@media(hover:hover){
+button:hover:not(:disabled){color:var(--gold)!important;background-color:#ffffff15;border-color:#bc9e66;filter:brightness(1.18)}
+button.primary:hover:not(:disabled){color:#261c10!important;filter:brightness(1.1)}
+}
+
+/* Панели кампании */
+.playing{--bar:78px}
+.playing #header{padding:0 17px;gap:9px}
+#nationBtn{color:var(--gold);font:bold 19px var(--serif);min-width:0;flex-shrink:0;gap:10px}
+#stats{display:grid;grid-template-columns:repeat(7,1fr);align-items:center;flex:1}
+.resource{flex-direction:column;padding:3px 7px;gap:6px;min-height:52px;border-left:1px solid var(--line);border-radius:0;white-space:nowrap;font-size:14px;color:#c5cfda}
+.resource b{font-size:16px;color:#fff2d9;letter-spacing:.2px}
+.resource .iconText{gap:6px}
+#hud,#maptop{top:calc(var(--bar) + 17px)}
+#hud{right:20px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#maptop{left:20px}
+#hud .date{font-size:16px;padding:0 8px}
+#maptop .mapTabs,#hud .float{background:#101d2bf7;box-shadow:0 5px 15px #0007;border-color:#71654c}
+#maptop button{padding:0 12px;font-size:14px}
+.turn{padding:4px;gap:2px}
+.turn button,.seg button{border-radius:3px;min-height:37px;color:#c6cfd9;padding:0 9px;font-size:15px}
+.turn .active{background:#aa864536;border-color:#b99658;color:var(--gold)}
+.turn button+button{border-left:1px solid var(--line)}
+#toolbar{left:50%;transform:translateX(-50%);bottom:18px}
+#toolbar>div{display:flex;align-items:stretch;background:linear-gradient(#1e2d3cf7,#0d1621);padding:5px;box-shadow:0 6px 26px #0009,0 0 0 3px #07101aa6}
+#toolbar button{display:flex;gap:6px;flex-direction:column;color:#e1e5e5;min-width:clamp(90px,8vw,130px);font-size:14px;min-height:64px;border-radius:2px}
+#toolbar button+button{border-left-color:var(--line)}
+#toolbar svg{color:var(--brass)}
+#toolbar .active{background:#c3964936;color:var(--gold);border-color:#957546}
+.playing #controls{bottom:112px;right:20px}
+.playing #help{bottom:26px;left:20px;width:46px;padding:0}
+.playing #panel{top:calc(var(--bar) + 78px);left:20px;transform:none;width:365px;max-height:calc(100% - var(--bar) - 190px)}
+.playing #compass{display:none}
+ @media(min-width:761px) and (min-height:811px) and (max-height:849px){body:not(.playing) #panel{top:calc(50% + 24px)}}
+ @media(min-width:761px) and (min-height:551px) and (max-height:750px){body:not(.playing) #help{bottom:12px;min-height:36px}#choice .stat{height:33px}}
+ @media(max-width:1100px) and (min-width:761px){#choice h1{font-size:28px}}
+
+.playing #legend{top:calc(var(--bar) + 83px)}
+#feed{left:20px;bottom:112px;max-width:310px}
+#feed button{color:#f2e0bd;background:#192738f2;padding:11px 14px;text-align:left;font-size:14px;justify-content:flex-start;box-shadow:0 3px 20px #0006}
+.seg{display:flex;gap:3px;padding:3px;border-radius:4px;border:1px solid #c2cfd524;background:#0b141f;margin:8px 0}
+.seg button{flex:1;font-size:14px;padding:5px 6px}
+.rule{height:1px;background:var(--line);margin:15px 0}
+.group{border:1px solid #aaafb52e;background:#141e2c91;border-radius:5px;padding:13px;margin-top:10px}
+.group .line{font-size:15px}.group small{display:block;margin:5px 0}
+.group h3,.section{color:var(--gold);font-size:19px;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+.section{margin-top:19px}
+.line{margin:9px 0;font-size:15px}
+.line b{font-variant-numeric:tabular-nums}
+.section:first-child,.group:first-child,.line:first-child{margin-top:0}
+.line:last-child{margin-bottom:0}
+.line>span:first-child{color:#c3cdd9}
+.group .primary,.group .secondary{margin-top:6px}
+select{width:100%;background:#0b1420;border-color:#4e5a67;appearance:none;padding:0 40px 0 12px;outline:none}
+.select{position:relative;margin:10px 0 15px}.select svg{position:absolute;right:12px;top:10px;transform:rotate(90deg);color:var(--gold)}
+.progress{background:#080f18;border:1px solid var(--line);height:9px;margin:8px 0;border-radius:2px;overflow:hidden;position:relative}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#c69451,#f2d298);transition:width .25s}
+.progress.relation{background:linear-gradient(90deg,#b54c45,#b0a783,#479770);height:12px;overflow:visible}
+.progress.relation span{background:transparent;border-right:4px solid white;box-shadow:3px 0 3px #0006}
+.smallBtn{font-size:14px;min-height:36px;padding:0 9px;white-space:nowrap}
+.entry{justify-content:space-between;text-align:left;min-height:49px;font-size:15px}
+.entry span{text-align:left}.entry small{font-size:13px}
+.entry .iconText img,#nationBtn img{flex-shrink:0}
+.entry.chosen{border-color:#bb945b;color:var(--gold);background:#deb3611a}
+.multi{flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:11px 13px;gap:4px}
+.multi small{color:#cfdae1}
+.headline{font-size:24px;display:flex;align-items:center;gap:12px;margin-bottom:10px;color:#fcedd1}
+.buttons{gap:7px}.buttons>*{flex:1}
+.log{padding:10px 0;border-bottom:1px solid var(--line);line-height:1.4;font-size:15px}.log small{color:var(--brass);display:block}
+#panel .inner{padding:16px}
+#panel .inner .stat{height:36px}
+#panel .heading{min-height:55px;padding:6px 10px 6px 16px}
+#panel .heading h2{font-size:21px}
+.sparkwrap{border:1px solid #ffffff18;background:#07121d;margin:10px 0;padding:8px}
+.sparkwrap svg{width:100%;height:70px}
+@media(min-width:761px) and (max-width:1160px){
+ #header{padding:0 16px}#brand{font-size:20px;gap:7px;letter-spacing:2px}#brand>svg{width:41px}
+ .mapTabs button{padding:0 9px;font-size:14px}
+ .date{font-size:14px;gap:6px}.divider{margin:0 6px}#tools button{width:37px}
+ .playing #header{padding:0 8px;gap:2px}.resource b{font-size:14px}.resource{font-size:13px;padding:2px}
+ #nationBtn{font-size:0;gap:0;padding:0 6px}
+ .resource svg{display:none}#toolbar button{min-width:80px;padding:0 7px}
+ .playing #legend{left:auto;transform:none;right:18px}
+}
+@media(min-width:761px) and (max-width:940px){
+ #brand{font-size:17px}#header .date{display:none}#tools .divider{display:none}
+ .resource{font-size:12px}.resource b{font-size:13px}.playing #controls{right:12px}
+ .playing #help{bottom:110px;left:12px}.playing #feed{bottom:167px}
+}
+@media(min-width:761px) and (max-height:810px){
+ :root{--bar:64px}
+ #portrait{height:clamp(95px,19vh,154px)}#bonus{padding:9px;margin:11px 0 14px}#choice{padding:0 18px 12px}
+ #choice .primary{height:46px}#choice .listBtn{min-height:32px;margin-top:6px}.sub{margin:3px 0 11px}.flourish{margin:14px 0 7px}
+ #help,#controls{bottom:18px}
+ body:not(.playing) #panel{top:calc(50% + 12px);max-height:calc(100% - var(--bar) - 94px)}
+}
+@media(min-width:761px) and (max-height:689px){
+ body:not(.playing) #panel{max-height:calc(100% - var(--bar) - 20px);top:calc(50% + var(--bar)/2)}
+ body:not(.playing) #help{display:none}
+}
+@media(max-width:760px){
+ :root{--bar:59px;--pad:12px}
+ #header{gap:4px}
+ #brand{font-size:19px;gap:7px;letter-spacing:2px}#brand>svg{width:39px;height:39px}
+ #header .date,#header .divider,#hint,#compass{display:none}
+ #header .mapTabs{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);background:#0d1927f5;border-color:#8b7754}
+ .mapTabs button,#maptop button{gap:6px;font-size:14px;padding:0 9px;min-height:36px;white-space:nowrap}
+ .mapTabs svg{width:17px}
+ #tools button{width:37px}#help{position:absolute;bottom:auto;top:8px;right:90px;left:auto;z-index:6;padding:0 8px;box-shadow:none;border:none;background:none;font-size:0;gap:0}
+ #panel{top:auto;bottom:10px;left:10px;width:calc(100% - 20px);max-height:calc(100% - 130px);transform:none}
+ #portrait{height:80px;width:100px;position:absolute;left:0;top:0;border-right:1px solid #957e53}
+ #portrait>svg{width:175px;position:absolute;left:-37px}#portrait:after{background:linear-gradient(transparent 85%,#13202c)}
+ #choice{padding:8px 12px 10px}
+ #choice .around,#choice .sub{margin-left:99px}#choice .around{padding:0;gap:0}
+ #choice .sub{font-size:13px;line-height:1.2;margin-top:5px;margin-bottom:14px;height:18px}
+ #choice h1{font-size:clamp(19px,5.9vw,26px)}
+ #choice .bare{width:29px;min-height:36px;border:none}
+ #choice .flourish{margin:14px 0 6px}
+ #choice .cstats{display:grid;grid-template-columns:repeat(3,1fr);margin:11px 0 8px}
+ #choice .stat{height:auto;flex-direction:column;gap:4px;font-size:13px}
+ #choice .stat svg{width:16px;height:16px}#choice .stat .iconText{gap:4px}
+ #choice .stat+.stat{border-top:0;border-left:1px solid var(--line)}
+ #choice .stat b{font-size:14px}
+ #bonus{margin:9px 0;padding:7px 10px;gap:9px}#bonus svg{width:25px}
+ #bonus strong{font-size:14px}#bonus p{font-size:13px;margin-top:1px}
+ #choice .pair{flex-direction:row-reverse;gap:8px}
+ #choice .primary{font-size:16px;height:46px;flex:1}
+ #choice .listBtn{font-size:0;gap:4px;width:71px;border:1px solid #9f8c5c88;margin:0;min-height:46px;padding:0}
+ #controls{right:10px;bottom:var(--lift,306px)}
+ #controls button{width:39px;min-height:39px;height:39px}
+ #legend{top:calc(var(--bar) + 60px);padding:6px 12px;min-width:195px}
+ .playing{--bar:117px}
+ .playing #header{padding:4px 10px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:37px 1fr;gap:2px 5px}
+ #nationBtn{font-size:16px;min-height:35px;justify-content:flex-start;padding:0 3px}
+ #nationBtn img{width:30px;height:20px}
+ #stats{grid-area:2/1/3/3;display:flex;flex-wrap:wrap;justify-content:center}
+ #stats .resource{font-size:0;width:25%;min-height:34px;gap:0;padding:0 1px;color:var(--brass)}
+ .resource svg{width:16px;height:16px}
+ .resource .iconText{gap:0}.resource b{font-size:13px}
+ .resource{display:flex;flex-direction:row;justify-content:center}
+ #stats .resource:nth-child(n+5){width:33.33%}
+ #stats .resource:nth-child(1),#stats .resource:nth-child(5){border-color:transparent}
+ #stats .resource .iconText{margin-right:5px}
+ .playing #tools{justify-self:end}.playing #tools button{min-height:35px;height:35px}
+ #hud{top:calc(var(--bar) + 6px);right:8px;left:8px;align-items:stretch}
+ .turn{justify-content:space-between;padding:3px}
+ .turn button{min-height:34px;flex:1;padding:0 5px}
+ #hud .date{font-size:14px}
+ #maptop{top:calc(var(--bar) + 56px);left:9px}
+ #maptop .mapTabs{padding:2px}
+ #maptop button{font-size:0;padding:0 10px;gap:0}
+ #maptop svg{width:19px}
+ .playing #controls{bottom:90px;right:10px}
+ .playing #help{display:none}
+ .playing #legend{top:calc(var(--bar) + 56px);right:8px;left:auto;transform:none;min-width:148px;max-width:52%;padding:1px 8px}
+ .playing #legend .scale{margin:3px 0}.playing #legend small{font-size:12px}
+ #toolbar{bottom:0;width:100%}
+ #toolbar>div{border-radius:0;padding:3px 0 max(5px,env(safe-area-inset-bottom))}
+ #toolbar button{min-width:0;flex:1;font-size:12px;gap:5px;padding:0 1px;min-height:55px}
+ #toolbar svg{width:22px;height:22px}
+ .playing #panel{top:auto;left:6px;bottom:72px;max-height:calc(100% - var(--bar) - 130px);width:calc(100% - 12px)}
+ #feed{left:9px;bottom:83px;max-width:calc(100% - 76px)}
+ #toast{bottom:80px;padding:12px 14px}
+ .inner{padding:14px}.heading{min-height:50px;padding:4px 10px 4px 15px}.heading h2{font-size:21px}
+}
+@media(max-width:380px){
+ #portrait{width:74px}#portrait>svg{left:-50px}
+ #choice .around,#choice .sub{margin-left:68px}
+ #brand{font-size:16px}#choice .stat b{font-size:13px}
+ .mapTabs button{font-size:13px;padding:0 6px}
+ #toolbar button{font-size:11px}
+ .resource b{font-size:12px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ :root{--bar:46px}
+ #brand{font-size:16px}#brand svg{height:34px}
+ #header .date,#help,.playing #help,#hint,#compass{display:none}
+ #header .mapTabs{position:static;transform:none;padding:2px}
+ #header .mapTabs button{font-size:0;gap:0;min-height:32px}
+ body:not(.playing) #panel{top:calc(50% + 23px);bottom:auto;width:306px;left:10px;transform:translateY(-50%);max-height:calc(100% - 60px)}
+ #controls{bottom:10px}
+ .playing{--bar:51px}
+ .playing #header{display:flex;padding:2px}
+ .playing #nationBtn{font-size:0;gap:0;padding:2px}
+ #stats{display:grid;grid-template-columns:repeat(7,1fr)}
+ #stats .resource,#stats .resource:nth-child(n+5){width:100%;flex-direction:column;font-size:0;min-height:36px;gap:1px}
+ #stats .resource svg{display:block;width:15px;height:15px}
+ #stats .resource b{font-size:12px}
+ #hud{right:6px;left:auto;top:55px}#maptop{top:55px;left:6px}
+ #maptop button{font-size:0;padding:0 9px;gap:0}
+ #toolbar{width:auto;bottom:0}#toolbar button{min-height:43px;font-size:0;padding:0 22px;gap:0}
+ .playing #panel{top:104px;bottom:auto;width:340px;max-height:calc(100% - 165px);left:7px}
+ .playing #controls{bottom:60px}.playing #legend{top:105px}
+ #feed{bottom:60px;left:8px}
+}
+@media(min-width:761px) and (min-height:551px){#choice .pair{display:block}}
+@media(min-width:761px) and (max-height:815px){#hint{bottom:8px;left:calc(50% + var(--panel)/2 + 42px)}}
+ @media(max-height:680px),(max-width:1090px){#hint{display:none}}
+ @media(min-width:761px) and (max-width:1050px){#compass{display:none}}
+@media(max-height:550px) and (orientation:landscape){
+ #portrait{height:71px;width:82px;position:absolute;left:0;top:0;border-right:1px solid #957e53}
+ #portrait>svg{width:158px;position:absolute;left:-38px}
+ #choice{padding:6px 10px 9px}
+ #choice .around,#choice .sub{margin-left:73px}
+ #choice .around{padding:0;gap:0}
+ #choice .sub{font-size:12px;line-height:1.2;margin-top:4px;margin-bottom:12px;height:15px}
+ #choice h1{font-size:21px}
+ #choice .bare{width:27px;min-height:34px;height:34px;border:none}
+ #choice .flourish{margin:12px 0 7px}
+ #choice .cstats{display:grid;grid-template-columns:repeat(3,1fr);margin:10px 0 7px}
+ #choice .stat{height:auto;flex-direction:column;gap:4px;font-size:12px}
+ #choice .stat .iconText{gap:3px}#choice .stat svg{width:15px;height:15px}
+ #choice .stat+.stat{border-top:0;border-left:1px solid var(--line)}
+ #choice .stat b{font-size:13px}
+ #bonus{margin:8px 0;padding:6px 8px;gap:8px}#bonus svg{width:23px}
+ #bonus strong{font-size:14px}#bonus p{font-size:13px;margin-top:1px}
+ #choice .pair{flex-direction:row-reverse;gap:7px}
+ #choice .primary{font-size:16px;height:42px;flex:1}
+ #choice .listBtn{font-size:0;gap:3px;width:63px;border:1px solid #9f8c5c88;margin:0;min-height:42px;padding:0}
+ #toolbar>div{padding:1px}
+ #toolbar button{padding:0 16px;min-width:52px}
+ .playing #header #tools button{padding:0;width:30px}
+ #hud .date{font-size:14px}#hud .date svg{display:none}
+ #hud .turn button{padding:0 7px;min-height:34px}
+}
+@media(max-width:630px) and (orientation:landscape){
+ body:not(.playing) #panel{width:284px}
+ #choice h1{font-size:19px}
+ #stats .resource b{font-size:11px}
+ #maptop button{padding:0 5px}
+}
+@media(max-width:390px) and (orientation:portrait){
+ #stats .resource b{font-size:12px}
+ #stats .resource .iconText{margin-right:3px}
+ #stats .resource svg{width:14px}
+}
+@media(max-width:340px){
+ #stats .resource svg{display:none}
+ #choice .primary{padding:0 5px;font-size:15px}
+ #choice h1{font-size:18px}
+ #brand{font-size:14px}
+ #brand>svg{width:32px}
+}
+
+@media(min-width:1161px){.playing #legend{top:calc(var(--bar) + 17px);padding:4px 15px;min-width:210px}.playing #legend .scale{margin:3px 0}.playing #legend small{line-height:1.15;display:block}.playing #legend small.around{display:flex}}
+.grant-box{margin:13px 0 15px}
+.grant-box button{font-size:15px;min-height:44px;line-height:1.25;padding:7px 8px}
+.grant-box small{display:block;margin-top:6px}
+.grant-note{display:flex;align-items:center;gap:9px;margin:13px 0;color:var(--gold);font-size:14px}
+#adWait{position:fixed;inset:0;background:#050c1878;display:grid;place-items:center;z-index:16;touch-action:none}
+#adWait span{padding:14px 18px;background:var(--bg);color:var(--gold);border:1px solid var(--edge);border-radius:5px}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="Карта мира. Перемещайте её мышью или касанием, меняйте масштаб колёсиком или двумя пальцами."></canvas>
+<div id="shade"></div>
+<header id="header"></header>
+<div id="maptop"></div><div id="compass"></div><div id="legend" class="float" hidden></div>
+<div id="controls" class="float"></div>
+<button id="help" title="Как играть" aria-label="Как играть" class="float" data-act="help"></button>
+<div id="hint"></div><div id="hud"></div><div id="feed"></div>
+<aside id="panel"></aside><nav id="toolbar"></nav>
+<div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<div id="layer" hidden></div>
+<div id="adWait" role="status" hidden><span>Загрузка рекламы…</span></div>
+<script>
+"use strict";
+(()=>{
+const $=s=>document.querySelector(s);
+// Общие функции
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const round=Math.round, PI=Math.PI;
+const num=(n,d=0)=>n.toLocaleString("ru-RU",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sign=(n,d=0)=>(n>0?"+":"")+num(n,d);
+function seeded(s){return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296}}
+function svg(body,w=24,h=w,box="0 0 24 24"){return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+box+'" aria-hidden="true">'+body+'</svg>'}
+
+// Векторные значки и геральдика
+const glyph={
+ map:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2z M9 3v15m6-12v15',
+ chart:'M3 3v18h19 M7 17v-5h2v5z M13 17V7h2v10z M19 17V3h2v14z',
+ flag:'M5 22V3m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0',
+ hand:'M2 7l4-3 3 2 5-1 4 1 4 3-4 8-2 1-2 2-2 1-6-4-4-4z M3 6l4 8m14-6-4 7 M9 6l-3 5 2 1 4-3 6 7m-2 2-4-4m2 6-4-4',
+ cal:'M3 5h18v16H3zM3 10h18M7 3v4m10-4v4 M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1',
+ sound:'M3 9h4l5-5v16l-5-5H3z M16 8q4 4 0 8m3-11q7 7 0 14',
+ mute:'M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6',
+ gear:'M9.8 2h4.4l.6 2.6 2.3 1.2 2.7-.7 2.1 3.8-2 2v2.3l2 2-2.1 3.8-2.7-.7-2.3 1.2-.6 2.5H9.8l-.6-2.5-2.3-1.2-2.7.7-2.1-3.8 2-2v-2.3l-2-2 2.1-3.8 2.7.7 2.3-1.2z M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ plus:'M5 12h14M12 5v14',minus:'M5 12h14',close:'M5 5l14 14M5 19 19 5',
+ focus:'M12 2v5m0 10v5M2 12h5m10 0h5m-2 0a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 11v2',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.3',
+ mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM12 6v4',
+ prev:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',
+ list:'M4 6h1m4 0h12M4 12h1m4 0h12M4 18h1m4 0h12',
+ pop:'M15.3 7a3.3 3.3 0 1 1-6.6 0 3.3 3.3 0 1 1 6.6 0M6 20v-2a6 6 0 0 1 12 0v2zM5 8a2.5 2.5 0 0 0 0 5m14-5a2.5 2.5 0 0 1 0 5M4 15q-3 0-3 4h2m17-4q3 0 3 4h-2',
+ coin:'M2 7a7 3 0 1 0 14 0A7 3 0 1 0 2 7 M2 7v8q0 3 6 3M2 11q0 3 6 3m8-7v2m6 7a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M16 14v4',
+ army:'M3 3l4 1 12 13-2 2L4 7zM3 21l5-5M21 21l-5-5m-4.8-2.8L7 18M13 9l4-5 4-1-1 4-4 4M4 14l6 6m4 0 6-6',
+ factory:'M3 21V10l6 4v-4l6 4V9h5l1 12zM15 9l1-6h3l1 6M6 17h1m3 0h1m3 0h1m3 0h.2',
+ shield:'M12 2l9 4c0 10-3 13-9 16C6 19 3 16 3 6zM8 12l3 3 5-6',
+ gov:'M2 8l10-6 10 6zM3 18h18M2 21h20M5 10v6m5-6v6m4-6v6m5-6v6',
+ science:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8m-6 3h1',
+ food:'M12 22V7m0 2Q7 4 12 1q5 3 0 8zm0 5Q4 14 4 7q7 0 8 7zm0 6q-8 0-8-6 7 0 8 6zm0-6q8 0 8-7-7 0-8 7zm0 6q8 0 8-6-7 0-8 6z',
+ tank:'M3 14h18q3 4-2 6H5q-5-2-2-6zM5 11l2-5h8l2 5zM16 8h6M6 17h.2m4 0h.2m4 0h.2m4 0h.2',
+ arty:'M3 12l16-9 2 4-14 9zM15 18a4 4 0 1 1-8 0 4 4 0 1 1 8 0M8 18l-6 3m13-3 5 3',
+ road:'M7 3h10l5 18H2zM12 5v2m0 3v3m0 3v3',
+ book:'M4 4q4-2 8 1 4-3 9-1v16q-5-2-9 1-4-3-9-1V4zM12 5v16M6 9h3m6 0h3m-3 4h3m-12 0h3',
+ check:'M4 12l5 5L20 6',time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 3',
+ star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
+ home:'M2 10l10-8 10 8-2 1v10h-6v-7h-4v7H4V11z',
+ box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7 5l9 5',
+ rank:'M3 6l9-4 9 4v5l-9-4-9 4zM3 14l9-4 9 4v5l-9-4-9 4z',
+ pause:'M6 4h4v16H6zM14 4h4v16h-4z',play:'M6 4l13 8-13 8z'
+};
+function ic(name,n=20){return svg(`<path d="${glyph[name]}" fill="${['pause','play'].includes(name)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>`,n)}
+function btn(action,title,cl='',attrs=''){return `<button data-act="${action}" class="${cl}" ${attrs}>${title}</button>`}
+function ib(action,g,title,cl='square',n=21){return btn(action,ic(g,n),cl,`title="${title}" aria-label="${title}"`)}
+function starPts(x,y,r,points=5,f=.43){
+ return Array.from({length:points*2},(_,i)=>{let a=i*PI/points,b=i%2?r*f:r;return `${x+Math.sin(a)*b},${y-Math.cos(a)*b}`}).join(' ')
+}
+function laurel(){
+ let half='<path d="M49 92Q1 69 15 23" fill="none" stroke="currentColor" stroke-width="2"/>';
+ for(let i=0;i<8;i++){
+  const a=i*9.65;
+  half+=`<g transform="rotate(${-a} 50 49) translate(13 36)">
+   <path d="M0 0Q-7-8 2-20Q6-8 0 0M0 9Q-12 5-12-8Q-2-4 0 9M2 9Q1-4 12-10Q12 2 2 9"/></g>`;
+ }
+ return `<g fill="currentColor">${half}<g transform="translate(100 0) scale(-1 1)">${half}</g></g>`
+}
+function emblem(){
+ return svg(laurel()+`<path d="M50 5l8 23 24 1-19 15 6 24-19-14-19 14 6-24-19-15 24-1z" fill="#e5bf77"/><path d="M50 5v33l8-10m24 1L50 38l13 6m6 24L50 38v16m-19 14 19-30-13 6M18 29l32 9-8-10" fill="#ad793e"/><path d="M43 74l7 7 7-7-7-5z" fill="#f3cf87"/>`,56,56,'-4 -3 108 108')
+}
+function compass(){
+ let art='<g stroke="#f4d8a0" fill="none" opacity=".9"><circle cx="60" cy="64" r="36"/><circle cx="60" cy="64" r="31" stroke-width=".6"/><circle cx="60" cy="64" r="25" stroke-dasharray="1,3"/>';
+ for(let i=0;i<8;i++){
+  const len=i%2?29:45;
+  art+=`<g transform="rotate(${i*45} 60 64)" stroke-width=".8"><path fill="#0e1c2c" d="M60 ${64-len}l6 ${len}h-12Z"/><path fill="#f6d999" d="M60 ${64-len}v${len}h-6Z"/></g>`;
+ }
+ return svg(art+'<circle cx="60" cy="64" r="6" fill="#112236"/><circle cx="60" cy="64" r="2" fill="#e0ba75"/></g><text x="60" y="13" font-family="Georgia,serif" text-anchor="middle" font-size="16" font-weight="bold" fill="#f7e5bd">С</text>',100,100,'0 0 120 120')
+}
+// Рисунок на штандарте
+function heraldry(i){
+ let wing='M-3-12L-19-23-55-37Q-49-24-23-17L-55-25Q-52-16-23-11L-51-15Q-47-6-23-6L-46-5Q-41 2-22-1L-39 6Q-32 11-18 4L-30 15Q-23 18-12 9L-18 22L-2 10Z';
+ let eagle=`<path d="${wing}"/><path d="${wing}" transform="scale(-1 1)"/><path d="M-5-11l2-11-9-1 3-5 14-1 8 4-6 2 6 16L6 7l3 11 10 10-13-3-6 11-6-11-13 3 10-10 3-12-6-16z"/><path d="M-9-9H9Q10 6 0 11Q-10 6-9-9" fill="#233855" stroke="#f3cf82" stroke-width="2"/><polygon points="${starPts(0,-1,6)}"/>`;
+ let symbol=[eagle,`<path d="M0-40L10-12 34-19 17 3 33 29 7 18 0 40-7 18-33 29-17 3-34-19-10-12Z"/><circle r="11" fill="#263543"/>`,`<polygon points="${starPts(0,0,42,12,.67)}"/><circle r="19" fill="#303c4c"/><circle r="14"/>`,`<path d="M-38-23L-14-5 0-32 14-5 38-23 29 14H-29ZM-29 18H29V25H-29Z"/>`][i%4];
+ return `<g fill="url(#metal)" stroke="#70522a" stroke-width="1.2">${symbol}</g>`
+}
+function portrait(i){
+ let rng=seeded(673), sky='',hills='',town='',pines='';
+ for(let k=0;k<40;k++)sky+=`<ellipse cx="${rng()*440}" cy="${40+rng()*72}" rx="${15+rng()*86}" ry="${1+rng()*7}" fill="${rng()<.6?'#f5d9a3':'#fef7e3'}" opacity="${.06+rng()*.25}"/>`;
+ for(let k=0;k<4;k++){
+  let d='M0 240',snow='';
+  for(let x=0;x<=441;x+=3){
+   let y=96+k*23+Math.sin(x/32+k)*17+Math.cos(x/11+k)*6+rng()*6-Math.abs(x-220)*.095;
+   d+=`L${x} ${y}`;
+   if(k<2)snow+=`M${x} ${y}l-${rng()*28} ${rng()*30} 10 -5z`;
+  }
+  hills+=`<path d="${d}V250Z" fill="${['#8794a0','#576e80','#364f63','#263d50'][k]}"/><path d="${snow}" fill="#fff9e1" opacity="${k?.18:.6}"/>`
+ }
+ for(let k=0;k<66;k++){
+  let x=rng()*440,y=147+rng()*35,w=6+rng()*18,h=9+rng()*30;
+  town+=`<path d="M${x} ${y}v-${h}l${w/2} -5 ${w/2} 5v${h}z" fill="${k%2?'#172d3e':'#233c4f'}"/>`;
+  for(let j=0;j<4;j++)town+=`<path fill="#edc58a" opacity=".54" d="M${x+3+j%2*4} ${y-h+3+6*(j>>1)}h2v3h-2z"/>`
+ }
+ for(let k=0;k<64;k++){
+  let x=rng()*440,h=10+rng()*45+45*(Math.abs(x-220)/220)**5;
+  pines+=`<path transform="translate(${x} ${188+rng()*25}) scale(${h/70})" d="M0-70L-8-41-4-44-13-25-7-27-19 0H19L7-27 13-25 4-44 8-41Z"/>`;
+ }
+ let cloth=`M155-14H285V136L220 171L155 136Z`;
+ return svg(`<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#415c78"/><stop offset=".48" stop-color="#c4beb0"/><stop offset=".8" stop-color="#f6d598"/><stop offset="1" stop-color="#82654a"/></linearGradient>
+ <linearGradient id="metal" x2=".2" y2="1"><stop stop-color="#fff4bc"/><stop offset=".35" stop-color="#e7bb65"/><stop offset=".65" stop-color="#ffe3a0"/><stop offset="1" stop-color="#ac7437"/></linearGradient>
+ <linearGradient id="folds"><stop stop-color="#020713" stop-opacity=".5"/><stop offset=".1" stop-color="white" stop-opacity=".12"/><stop offset=".23" stop-color="#050b18" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset=".7" stop-color="#020611" stop-opacity=".42"/><stop offset=".9" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+ <pattern id="grain" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 1h3" stroke="#0c1c2a" opacity=".12"/></pattern></defs>
+ <rect width="440" height="215" fill="url(#sky)"/><circle cx="112" cy="84" r="32" fill="#fff0c4" opacity=".86"/>${sky}${hills}
+ <path fill="#263e4b" d="M79 139v-37h4v-6h6l3-17 3 17h5v8h6v25h8v-19h5v38zm255 0v-28h7v-12h5l4-15 4 15h7v34h5v-20h5v-10l4-9 4 9v12h4v43z"/>
+ ${town}<path d="M0 129L130 165H320L440 140V240H0Z" fill="#193042"/><g fill="#0e1e2b">${pines}</g>
+ <path d="${cloth}" transform="translate(4 4)" fill="#0006"/><path d="${cloth}" fill="${nations[i].flag[0]}" stroke="#b28742" stroke-width="4"/>
+ <path d="M161 0V132L220 163 279 132V0M165 0V129L220 158 275 129V0" fill="none" stroke="#f1c376" stroke-width="1.6"/>
+ <g transform="translate(220 72)">${heraldry(i)}<polygon points="${starPts(0,-42,8)}" fill="#f7ce7f"/><path d="M-22 48h44L0 54Z" fill="#dcaf64"/></g>
+ <path d="${cloth}" fill="url(#folds)"/><rect width="440" height="210" fill="url(#grain)"/>`,440,207,'0 0 440 198').replace('<svg ','<svg preserveAspectRatio="none" ')
+}
+// Название, точка подписи, цвет, флаг, строй, население в млн, ВВП в млрд,
+// пехота, танки, артиллерия, национальная особенность, эффект, символ.
+const nations=[
+ ['Вальдория',491,372,'#456e9c','183971 f0cb78 183971','Федеративная республика',32.4,48.6,9,3,2,'Промышленная мощь','+20% к скорости строительства','factory'],
+ ['Нордвик',439,148,'#49877f','184958 ebede4 b7433c','Северное королевство',16.3,34.2,7,2,2,'Северные рубежи','+25% к силе обороны','shield'],
+ ['Рутения',674,202,'#ab5250','821f2d efd3a0 821f2d','Народная республика',41.8,43.5,13,2,3,'Народный резерв','+40% к притоку резервистов','pop'],
+ ['Остмарк',726,405,'#bf9051','392e29 efc16a 9b3024','Конституционная монархия',23.6,40.1,7,3,3,'Броневой корпус','+25% к силе танков','tank'],
+ ['Лигория',524,560,'#648c61','295839 e6ddbc b43d32','Парламентская республика',21.1,38.9,8,2,2,'Банкирские дома','+15% к налоговым доходам','coin'],
+ ['Арден',254,351,'#b17b48','7c3923 f3be5d 7c3923','Великое герцогство',26.2,33.6,9,1,3,'Точные орудия','+30% к силе артиллерии','arty'],
+ ['Корвия',286,512,'#896294','4b2864 f3cc80 4b2864','Торговая республика',18.9,36.5,6,2,2,'Купеческая лига','+4% ВВП за торговый договор','hand'],
+ ['Эсталь',75,415,'#397c78','134443 f6e6ab 266f75','Княжество',14.1,27.4,6,1,1,'Университеты','+45% к очкам науки','science'],
+ ['Мерсия',72,160,'#8469a2','592b54 f1ede3 b63d49','Островное королевство',22.7,47.2,7,3,1,'Золотой запас','+180 млн $ при старте','coin'],
+ ['Скавия',765,36,'#758ea1','29487b eae4cb 29487b','Союз кантонов',15.2,25.9,6,1,2,'Гражданский совет','+50% к приросту власти','gov'],
+ ['Везария',951,224,'#856899','4c316d e1ac54 336695','Дуалистическая монархия',27.4,39.5,8,2,3,'Придворная дипломатия','+10 к улучшению отношений','hand'],
+ ['Тархан',980,405,'#43897d','216653 f4d586 ac4b36','Военная республика',35.2,38.7,11,2,2,'Оружейные гильдии','+50% к выпуску снаряжения','box'],
+ ['Далмир',749,569,'#a45965','8b2838 fff0bd 213656','Коронная республика',18.5,28.6,8,2,1,'Горные стрелки','+25% к силе пехоты','rank'],
+ ['Кассан',986,644,'#b88d50','7b4623 f2c65f 7b4623','Султанат',23.1,32.9,10,1,2,'Караванные пути','+15 п. п. к снабжению','road'],
+ ['Сольвейн',733,733,'#608482','16394e e8dfc8 286051','Федерация провинций',27.3,37.4,10,2,1,'Государственные фонды','−20% к цене строительства','factory'],
+ ['Азра',377,772,'#aa6048','902f1f dfbf75 273c42','Южная конфедерация',24.5,32.6,8,1,2,'Плодородные долины','+2 к уровню жизни','food'],
+ ['Марен',111,681,'#638c61','214931 e0bb72 224831','Приморская республика',17.9,29.7,6,2,2,'Профессиональная армия','−25% к стоимости найма','army'],
+ ['Элирия',243,181,'#577ea4','233978 e7e7d7 62a8cf','Свободный союз',12.8,25.3,6,1,2,'Вольные города','+0,6 к стабильности в месяц','gov']
+].map(([name,x,y,color,flag,gov,pop,gdp,inf,tank,arty,trait,bonus,icon],id)=>({id,name,x,y,color,flag:flag.split(' ').map(v=>'#'+v),gov,pop,gdp,units:[inf,tank,arty],trait,bonus,icon,adj:[],shape:new Path2D()}));
+const borders=[
+ [[334,358],[374,292],[460,283],[490,245],[594,284],[634,345],[589,423],[562,484],[435,490],[390,447],[363,421]],
+ [[374,292],[329,257],[359,231],[336,175],[367,143],[342,76],[385,100],[405,63],[397,12],[447,-41],[493,-31],[517,42],[579,79],[530,136],[490,245],[460,283]],
+ [[490,245],[530,136],[579,79],[645,65],[689,100],[748,91],[822,123],[794,237],[737,314],[634,345],[594,284]],
+ [[634,345],[737,314],[794,237],[866,333],[853,441],[751,519],[630,489],[589,423]],
+ [[435,490],[562,484],[589,423],[630,489],[643,570],[571,628],[562,664],[599,711],[574,727],[518,689],[491,636],[448,614],[437,646],[405,628],[410,605]],
+ [[334,358],[374,292],[329,257],[291,230],[168,269],[120,388],[205,450],[306,433],[390,447],[363,421]],
+ [[205,450],[306,433],[390,447],[435,490],[410,605],[367,583],[305,611],[272,592],[243,613],[162,590],[120,505]],
+ [[168,269],[120,388],[205,450],[120,505],[53,568],[-46,508],[-27,460],[-88,440],[-61,391],[10,388],[35,323],[90,336],[118,288]],
+ [[82,17],[119,85],[94,116],[169,151],[134,186],[161,222],[96,253],[9,237],[32,191],[-28,179],[10,136],[-5,75],[51,89]],
+ [[579,79],[517,42],[493,-31],[631,-114],[811,-95],[884,-32],[964,8],[905,31],[936,88],[822,123],[748,91],[689,100],[645,65]],
+ [[822,123],[936,88],[1006,121],[977,154],[1064,147],[1140,204],[1061,214],[1030,263],[1079,281],[1030,314],[972,307],[916,289],[866,333],[794,237]],
+ [[866,333],[916,289],[902,329],[992,352],[1053,333],[1121,341],[1193,408],[1147,491],[1065,536],[944,517],[853,441]],
+ [[751,519],[630,489],[643,570],[659,616],[712,659],[790,626],[835,655],[897,556],[853,441]],
+ [[853,441],[944,517],[1065,536],[1147,491],[1193,591],[1126,666],[1150,755],[996,791],[883,745],[835,655],[897,556]],
+ [[571,628],[643,570],[659,616],[712,659],[790,626],[835,655],[883,745],[840,850],[762,825],[646,870],[673,801],[617,759],[638,687]],
+ [[232,710],[264,682],[331,704],[395,671],[434,720],[498,763],[477,804],[547,875],[490,947],[322,910],[236,842],[169,797]],
+ [[53,568],[120,505],[162,590],[243,613],[195,637],[232,710],[169,797],[93,830],[3,799],[-106,813],[-134,691],[-48,670],[-64,621],[21,597]],
+ [[168,269],[178,221],[193,175],[172,118],[225,130],[257,66],[275,127],[305,135],[290,182],[329,257],[291,230]]
+];
+const W=1800,H=1220,OX=420,OY=180;
+const edges=new Map(), coastline=new Path2D(), inland=new Path2D(), allLand=new Path2D();
+const key=(a,b)=>[a+'',b+''].sort().join('|');
+function link(a,b){
+ if(!nations[a].adj.includes(b)){nations[a].adj.push(b);nations[b].adj.push(a)}
+}
+function rough(a,b,rng,f,depth=0){
+ const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);
+ if(l<1.5||depth>10)return [b];
+ const t=.42+rng()*.16,off=(rng()-.5)*f*(depth===0?.7:1);
+ let mid=[a[0]+dx*t-dy*off,a[1]+dy*t+dx*off];
+ return rough(a,mid,rng,f,depth+1).concat(rough(mid,b,rng,f,depth+1))
+}
+function paths(){
+ const rnd=seeded(813);
+ borders.forEach((points,i)=>points.forEach((a,j)=>{
+  let b=points[(j+1)%points.length],k=key(a,b),e=edges.get(k);
+  if(e){e.other=i;link(i,e.id)}else edges.set(k,{a,b,id:i,other:null})
+ }));
+ for(let e of edges.values()){
+  let coast=e.other===null,p=coast?coastline:inland;
+  e.pts=[e.a,...rough(e.a,e.b,rnd,coast?.68:.39)];
+  p.moveTo(...e.a);e.pts.forEach(pt=>p.lineTo(...pt));
+ }
+ nations.forEach((n,i)=>{
+  let p=n.shape,pts=borders[i];
+  p.moveTo(...pts[0]);
+  pts.forEach((a,j)=>{
+   let e=edges.get(key(a,pts[(j+1)%pts.length]));
+   (e.a[0]===a[0]&&e.a[1]===a[1]?e.pts:e.pts.slice().reverse()).forEach(pt=>p.lineTo(...pt))
+  });
+  p.closePath();
+ });
+ link(8,7);link(8,17);link(15,6); // переходы через проливы
+ const islands=[[8,-30,219,27],[8,55,43,21],[8,-50,121,33],[17,230,54,14],[1,340,43,17],[1,312,104,13],[1,302,71,9],[9,1022,47,36],[10,1139,113,28],[10,1103,303,10],[7,-30,291,25],[7,-84,342,14],[4,467,674,20],[4,503,707,9],[6,355,630,14],[6,320,647,8],[15,532,826,20],[14,572,770,12],[14,573,811,9],[16,-88,557,26],[16,4,566,15]];
+ for(let [i,x,y,size] of islands){
+  for(let j=0;j<13;j++){
+   let r=j?1+rnd()**4*size*.34:size, a=rnd()*PI*2,d=j?size*(1+rnd()*1.7):0,xx=x+Math.cos(a)*d,yy=y+Math.sin(a)*d;
+   let poly=new Path2D();
+   for(let k=0;k<19;k++){
+    const ang=k*2*PI/19,v=r*(.57+rnd()*.62),h=Math.sin(ang)*v;
+    poly.lineTo(xx+Math.cos(ang)*v*.72-h*.3,yy+h)
+   }
+   poly.closePath();nations[i].shape.addPath(poly);coastline.addPath(poly)
+  }
+ }
+ nations.forEach(n=>allLand.addPath(n.shape));
+}
+paths();
+// Рельеф рассчитывается один раз. Карта затем перерисовывается только по запросу.
+const canvas=$('#world'),ctx=canvas.getContext('2d',{alpha:false});
+function surface(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')}
+function makeRelief(){
+ const r=seeded(389041),noise=Float32Array.from({length:65536},()=>r());
+ function field(x,y){
+  let a=x|0,b=y|0,u=x-a,v=y-b;
+  u*=u*(3-2*u);v*=v*(3-2*v);
+  let i=(b&255)<<8,j=((b+1)&255)<<8,l=a&255,k=(a+1)&255;
+  return (noise[i+l]*(1-u)+noise[i+k]*u)*(1-v)+(noise[j+l]*(1-u)+noise[j+k]*u)*v
+ }
+ const ow=W,oh=H,data=new Uint8ClampedArray(ow*oh),vals=new Float32Array(ow*oh);
+ for(let y=0,k=0;y<oh;y++)for(let x=0;x<ow;x++,k++){
+  const u=x+82*field(x/149,y/177)+12*field(x/31,y/30),v=y+65*field(x/100,y/107)+10*field(x/19,y/22);
+  let a=field(u/99,v/120),b=field(u/32,v/35),c=field(u/14,v/13),d=field(u/6,v/6),e=field(u/3,v/3);
+  let grade=Math.min(1,Math.max(.09,1.6-Math.abs(a-.55)*6.4));
+  vals[k]=(1-Math.abs(.5-(b*.55+c*.26+d*.13+e*.06))*2)*grade*115+a*25+c*4;
+ }
+ for(let k=0;k<vals.length;k++){
+  const slope=((vals[k-ow-1]||0)-(vals[k+ow+1]||0))*1.15;
+  let g=clamp(124+slope+(r()-.5)*25+(vals[k]-52)*.085,52,219);
+  data[k]=g
+ }
+ return data
+}
+
+function stroke(c,path,color,width=1,dash=[]){
+ c.lineJoin=c.lineCap='round';c.lineWidth=width;c.strokeStyle=color;c.setLineDash(dash);c.stroke(path);c.setLineDash([])
+}
+function label(c,str,x,y,px,spacing,color,angle=0,outline=true,italic=false){
+ c.save();c.translate(x,y);c.rotate(angle);c.fillStyle=color;c.font=(italic?'italic ':'bold ')+px+'px Georgia,"Times New Roman",serif';
+ c.textBaseline='middle';c.textAlign='center';c.lineJoin='round';
+ let widths=Array.from(str,l=>c.measureText(l).width),off=-(widths.reduce((a,b)=>a+b,0)+(str.length-1)*spacing)/2;
+ for(let i=0;i<str.length;i++){
+  const xx=off+widths[i]/2;
+  if(outline){c.lineWidth=px*.195;c.strokeStyle='#111622b5';c.strokeText(str[i],xx,1);c.lineWidth=px*.1;c.strokeStyle='#16191bd6';c.strokeText(str[i],xx,0)}
+  c.fillText(str[i],xx,0);off+=widths[i]+spacing
+ }
+ c.restore()
+}
+function star(c,x,y,r,color,pts=5){
+ c.fillStyle=color;c.beginPath();for(let i=0;i<pts*2;i++){let a=i*PI/pts,b=i%2?r*.43:r;c.lineTo(x+Math.sin(a)*b,y-Math.cos(a)*b)}c.closePath();c.fill()
+}
+function paintFlag(c,i,x,y,w){
+ let f=nations[i].flag,h=w*.63;
+ c.save();c.translate(x-w/2,y-h/2);c.scale(w/36,h/22);
+ c.shadowColor='#071222';c.shadowBlur=4;c.shadowOffsetY=2;c.fillStyle='#0a1623';c.fillRect(-1.6,-1.6,39.2,25.2);c.shadowColor='transparent';
+ c.fillStyle=f[0];c.fillRect(0,0,36,22);
+ if(i===0){
+  c.fillStyle=f[1];c.fillRect(0,0,36,3);c.fillRect(0,19,36,3);star(c,18,11,7,f[1])
+ }else if([1,8,9,12].includes(i)){
+  for(let s=0;s<2;s++){c.fillStyle=f[1+s];c.fillRect(10+s*2,0,8-s*4,22);c.fillRect(0,7+s*2,36,8-s*4)}
+ }else if(i%3===0){
+  for(let k=1;k<3;k++){c.fillStyle=f[k];c.fillRect(12*k,0,12,22)}
+ }else if(i%3===1){
+  c.fillStyle=f[1];c.fillRect(0,6,36,10);star(c,18,11,5,f[0],6)
+ }else{
+  c.fillStyle=f[2];c.fillRect(0,12,36,10);star(c,18,11,8,f[1])
+ }
+ let sheen=c.createLinearGradient(0,0,36,4);
+ ['#fff3','#0000','#0002','#fff2','#0003'].forEach((v,j)=>sheen.addColorStop(j/4,v));
+ c.fillStyle=sheen;c.fillRect(0,0,36,22);c.strokeStyle='#f4e3bca6';c.lineWidth=1;c.strokeRect(-.4,-.4,36.8,22.8);c.restore()
+}
+const flagCache=new Map();
+function flag(i,w=34){
+ if(!flagCache.has(i)){
+  let tmp=surface(104,68);paintFlag(tmp,i,52,34,94);flagCache.set(i,tmp.canvas.toDataURL())
+ }
+ return `<img width="${w}" height="${round(w*.65)}" alt="" draggable="false" src="${flagCache.get(i)}">`
+}
+let G=null,selected=0,mode=0,view='',modal='',hover=-1,zoom=1,camX=527,camY=413,scale=1,cw=0,ch=0,dpr=1,focalX=0,focalY=0;
+const owner=i=>G?G.prov[i].owner:i;
+const player=()=>G?G.me:selected;
+const own=i=>owner(i)===player();
+const mobile=()=>innerWidth<=760;
+const faction=i=>G.states[i], me=()=>faction(G.me);
+const rel=(a,b)=>a===b?100:G?G.rels[a][b]:initialRel(a,b);
+function mapColor(i){
+ const id=owner(i);
+ if(mode===0)return nations[id].color;
+ if(mode===1){
+  const v=G?economy(id).gdp:nations[id].gdp;
+  return v<28?'#865848':v<34?'#ac8352':v<40?'#999557':v<47?'#55886c':v<61?'#327968':'#1e6a70'
+ }
+ const r=rel(player(),id);
+ return player()===id?'#547baa':r< -50?'#9d4144':r< -10?'#ac7055':r<15?'#7b8185':r<50?'#649368':'#317b5e'
+}
+// Два прохода по маске границ дают расстояние до берега и границы.
+// Море и светотень храним отдельно от меняющейся заливки стран.
+function createDetails(){
+ const c=surface(W,H),rng=seeded(391);
+ c.translate(OX,OY);c.fillStyle='#fff';
+ for(const n of nations)c.fill(n.shape);
+ stroke(c,coastline,'#000',2);stroke(c,inland,'#000',2);
+ let mask=c.getImageData(0,0,W,H),rgba=mask.data,dst=new Float32Array(W*H);
+ for(let k=0;k<dst.length;k++)dst[k]=rgba[4*k+3]&&rgba[4*k]<130?0:122;
+ for(let k=W+1;k<dst.length-W-1;k++)
+  dst[k]=Math.min(dst[k],dst[k-1]+1,dst[k-W]+1,dst[k-W-1]+1.41,dst[k-W+1]+1.41);
+ for(let k=dst.length-W-2;k>=W+1;k--)
+  dst[k]=Math.min(dst[k],dst[k+1]+1,dst[k+W]+1,dst[k+W-1]+1.41,dst[k+W+1]+1.41);
+ const relief=makeRelief();
+ for(let k=0;k<dst.length;k++){
+  let p=k*4,d=dst[k],v=relief[k];
+  if(rgba[p]>127){
+   let shadow=.36*Math.exp(-d/6.5),t=(2*v-255)*.83/255;
+   let a=1-(1-Math.abs(t))*(1-shadow),light=t>0?t*255/a:0;
+   rgba[p]=light+2;rgba[p+1]=light;rgba[p+2]=light-2;rgba[p+3]=255*a
+  }else{
+   const x=k%W-OX,y=Math.floor(k/W)-OY;
+   let depth=Math.min(1,Math.hypot(x-470,y-370)/1090);
+   let glow=Math.exp(-d/45)*.41+Math.exp(-d/7)*.18;
+   let noise=(v-128)*.09;
+   rgba[p]=40-depth*23+glow*60+noise;
+   rgba[p+1]=82-depth*51+glow*108+noise;
+   rgba[p+2]=106-depth*53+glow*105+noise;rgba[p+3]=255
+  }
+ }
+ c.putImageData(mask,0,0);
+ c.save();c.globalCompositeOperation='source-atop';
+ for(let j=-5;j<19;j++){
+  const g=new Path2D();g.moveTo(-OX,j*75);g.lineTo(W-OX,j*75);g.moveTo(j*75,-OY);g.lineTo(j*75,H-OY);stroke(c,g,'#d5e7ef20',.7)
+ }
+ const ocean=new Path2D();ocean.rect(-OX,-OY,W,H);ocean.addPath(allLand);c.clip(ocean,'evenodd');
+ stroke(c,new Path2D('M-220 735Q-220 219 28 185M-84 382Q20 237 122 302M50 827Q365 476 540 770T990 858M407 661Q571 776 628 687M1020 326Q1193 285 1210 113M133 86Q206 -26 355 119'),'#cedfe573',1.3,[5,7]);
+ for(let [a,b] of [[8,7],[8,17],[15,6]]){
+  const p=new Path2D();p.moveTo(nations[a].x,nations[a].y);p.lineTo(nations[b].x,nations[b].y);
+  stroke(c,p,'#e9d196cb',1.9,[3,4])
+ }
+ c.restore();c.save();c.clip(allLand);
+ // Реки, просёлочные дороги и поселения
+ for(let [a,b] of [[[386,144],[455,315]],[[455,315],[405,446]],[[405,446],[405,608]],[[493,449],[405,446]],[[670,262],[887,302]],[[727,281],[697,133]],[[761,560],[856,657]],[[799,388],[761,560]],[[149,400],[321,589]],[[317,394],[224,484]],[[953,440],[1120,602]],[[64,654],[192,815]],[[377,737],[466,855]],[[527,409],[543,655]],[[802,68],[790,210]]]){
+  let path=new Path2D();path.moveTo(...a);rough(a,b,rng,.41).forEach(p=>path.lineTo(...p));stroke(c,path,'#d1ede44a',2);stroke(c,path,'#193e5996',1.3)
+ }
+ for(let n of nations){
+  for(let j of n.adj.filter(j=>j>n.id)){
+   let dest=nations[j],p=new Path2D();p.moveTo(n.x,n.y);
+   let pts=rough([n.x,n.y],[dest.x,dest.y],rng,.23);
+   pts.forEach(v=>p.lineTo(...v));stroke(c,p,'#372c26a3',1.35);stroke(c,p,'#fee3ad8c',.86,[3,3]);
+   for(let m=0;m<3;m++){
+    let [x,y]=pts[round(pts.length*(.27+m*.25))];
+    c.fillStyle='#1b1c20aa';c.beginPath();c.arc(x,y,3,0,2*PI);c.fill();c.fillStyle='#ecd8b7';c.fillRect(x-1.25,y-1.25,2.5,2.5)
+   }
+  }
+ }
+ c.restore();
+ stroke(c,coastline,'#101f2e',3.5);stroke(c,coastline,'#b0c2b5a6',1);
+ stroke(c,inland,'#0d1421',3.8);stroke(c,inland,'#e9dab763',1.25);
+ label(c,'СЕВЕРНОЕ МОРЕ',220,-14,16,4,'#cee0e6a8',-.12,false,true);
+ label(c,'ОКЕАН АСТЕР',-182,376,22,6,'#cee0e691',-1.35,false,true);
+ label(c,'МОРЕ СИРЕН',552,859,13,2,'#d6ecf7aa',1.14,false,true);
+ // Плавное продолжение моря за пределами основного листа карты.
+ c.save();c.resetTransform();
+ for(const [x,y,dx,dy] of [[0,0,195,0],[W,0,-130,0],[0,0,0,59],[0,H,0,-89]]){
+  const fade=c.createLinearGradient(x,y,x+dx,y+dy);
+  fade.addColorStop(0,'#152940');fade.addColorStop(1,'#15294000');c.fillStyle=fade;c.fillRect(0,0,W,H)
+ }
+ c.restore();return c.canvas
+}
+const details=createDetails(),atlas=surface(W,H);
+let cached='';
+function paintAtlas(){
+ let colors=nations.map(n=>mapColor(n.id)),key=colors.join('');
+ if(key===cached)return;
+ cached=key;
+ atlas.setTransform(1,0,0,1,OX,OY);atlas.fillStyle='#172230';atlas.fillRect(-OX,-OY,W,H);
+ for(let n of nations){atlas.fillStyle=colors[n.id];atlas.fill(n.shape)}
+ atlas.drawImage(details,-OX,-OY)
+}
+function screenX(x){return (x-camX)*scale+focalX}
+function toWorld(x,y){return [(x-focalX)/scale+camX,(y-focalY)/scale+camY]}
+function draw(){
+ paintAtlas();const c=ctx;
+ c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#152940';c.fillRect(0,0,cw,ch);
+ c.translate(focalX-camX*scale,focalY-camY*scale);c.scale(scale,scale);
+ c.drawImage(atlas.canvas,-OX,-OY);let lw=1/Math.pow(scale,.75);
+ if(scale>1.2){stroke(c,coastline,'#0a192a',1.65*lw);stroke(c,inland,'#0c1422',2.1*lw)}
+ if(G)for(let n of nations)if(own(n.id)&&n.id!==selected)stroke(c,n.shape,'#eac169',2*lw);
+ if(hover!==-1&&hover!==selected){c.fillStyle='#fef0bd2b';c.fill(nations[hover].shape);stroke(c,nations[hover].shape,'#fff2c9',2*lw)}
+ if(selected!==-1){
+  let path=nations[selected].shape;
+  c.save();c.shadowBlur=11;c.shadowColor='#ffbd3c';stroke(c,path,'#342619',6*lw);stroke(c,path,'#ffd671',3.2*lw);c.clip(path);stroke(c,path,'#ffe99a35',15*lw);c.restore();
+  c.fillStyle='#ffe3a40b';c.fill(path)
+ }
+ if(G)drawOperations(c);
+ for(let n of nations){
+  let i=n.id,{x,y}=n,j=owner(i),active=i===selected;
+  const fac=clamp(Math.pow(1/scale,.73),.48,1.68);
+  const name=n.name.toUpperCase();
+  const fs=(active?20:17)*(name.length>7?.92:1);
+  const sc=Math.min(fac,([1,8,17].includes(i)?125:183)/(fs*.79*name.length));
+  if(scale<.39&&!active)continue;
+  c.save();c.translate(x,y);c.scale(sc,sc);
+  if(scale>.46||active)paintFlag(c,j,0,-15,active?39:30);
+  label(c,name,0,10,fs,1.6,active?'#fff0bd':'#fff3d9');
+  if(G&&(mode>0||visibleForce(i)))drawMarker(c,i);
+  c.restore()
+ }
+ c.resetTransform()
+}
+function fit(reset=false){
+ const b=canvas.getBoundingClientRect();
+ cw=b.width;ch=b.height;dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=round(cw*dpr);canvas.height=round(ch*dpr);
+ let compact=mobile()&&(innerHeight>550||innerHeight>innerWidth),offset=G||compact?0:$('#panel').offsetWidth+parseFloat(getComputedStyle($('#panel')).left)+10;
+ focalX=(cw+offset)/2;focalY=ch/2;
+ if(compact&&!G)focalY=(ch-$('#panel').offsetHeight-8)*.5;
+ const h=compact&&!G?focalY*2:ch;
+ scale=(compact?Math.max(.52,Math.min(cw/760,h/540)):Math.max(.54,Math.min((cw-offset)/1050,h/(G?810:812))))*zoom;
+ if(reset){camX=compact?nations[selected].x:525;camY=compact?nations[selected].y:404}
+ bound();draw()
+}
+function bound(){
+ camX=clamp(camX,-110,1120);camY=clamp(camY,-10,843)
+}
+function centerCountry(i=selected){
+ const aside=G&&view&&!mobile()?Math.min(190,cw*.2):0;
+ camX=nations[i].x-aside/scale;camY=nations[i].y;draw()
+}
+function zoomAt(z,x=focalX,y=focalY){
+ let prev=toWorld(x,y),next=clamp(z,.72,4.5);scale*=next/zoom;zoom=next;
+ let cur=toWorld(x,y);camX+=prev[0]-cur[0];camY+=prev[1]-cur[1];bound();draw()
+}
+function hit(x,y){
+ let p=toWorld(x,y);return nations.findIndex(n=>ctx.isPointInPath(n.shape,...p))
+}
+// Модель. Денежные потоки — млн $ в месяц, резервы — тыс. человек.
+const buildings=[
+ ['Фабрика','factory',95,44,'+4 млрд $ к базовому ВВП'],
+ ['Инфраструктура','road',65,34,'+15% к стройке, +8 п. п. к снабжению'],
+ ['Военный завод','tank',85,41,'+24 ед. снаряжения в месяц'],
+ ['Научный центр','science',115,54,'+9 очков науки в месяц']
+];
+const divisions=[
+ ['Пехота','rank',22,10,18,8,11],['Танки','tank',54,5,43,23,13],['Артиллерия','arty',35,6,29,15,10]
+];
+const policies=[
+ ['Экономическая модель','gov',['Свободный рынок','+8% к ВВП'],['Интервенционизм','+25% к скорости строительства']],
+ ['Призыв','rank',['Добровольцы','+10% к силе армии'],['Всеобщая мобилизация','+80 тыс. при введении один раз, ×3 к притоку, −0,7 стабильности в месяц']],
+ ['Торговля','hand',['Открытая','+5% ВВП за торговый договор'],['Протекционизм','+14% налогов, +2% ВВП за договор']]
+];
+const techs=[
+ ['Промышленность','factory',['Механизация','Конвейеры','Автоматизация'],'ВВП +5%, стройка +10%'],
+ ['Военное дело','army',['Полевая связь','Манёвренная война','Радиолокация'],'Сила армии +15%'],
+ ['Социум','food',['Школьная реформа','Страхование','Социальная защита'],'Уровень жизни +1, власть +2 в месяц']
+];
+const idList=nations.map(n=>n.id);
+const sum=a=>a.reduce((s,v)=>s+v,0);
+const count=i=>sum(G?faction(i).units:nations[i].units);
+const lands=i=>idList.filter(j=>owner(j)===i);
+const alive=i=>G.prov.some(p=>p.owner===i);
+const capital=i=>ownCapital(i)?i:lands(i)[0];
+const ownCapital=i=>owner(i)===i;
+const border=(i,j)=>nations[j].adj.find(k=>owner(k)===i);
+const adjacent=(i,j)=>lands(j).some(p=>border(i,p)!==undefined);
+const neighbors=i=>[...new Set(lands(i).flatMap(j=>nations[j].adj.map(owner)))].filter(j=>j!==i);
+const pairKey=(a,b)=>Math.min(a,b)+'-'+Math.max(a,b);
+const treaty=(a,b)=>G.treaties[pairKey(a,b)]||{};
+const contract=(a,b)=>G.treaties[pairKey(a,b)]??={};
+const partners=(i,type)=>idList.filter(j=>j!==i&&alive(j)&&treaty(i,j)[type]);
+function initialRel(i,j){return i===j?100:((Math.min(i,j)*13+Math.max(i,j)*31+23)%74)-30}
+function relate(i,j,r){G.rels[i][j]=G.rels[j][i]=clamp(r,-100,100)}
+function makeWorld(i){
+ return {
+  version:3,me:i,day:0,seed:Date.now()>>>0,nextEvent:52,event:null,previous:-1,
+  speed:0,won:false,end:'',treaties:{},log:[],rels:idList.map(a=>idList.map(b=>initialRel(a,b))),
+  prov:nations.map(n=>({owner:n.id,pop:n.pop,base:n.gdp-8,b:[2,1,1,1],q:[]})),
+  states:nations.map(n=>({
+   money:245+round(n.gdp*2)+(n.id===8?180:0),pp:95,science:54,stable:73+(n.id*7)%12,tax:1,
+   manpower:round(n.pop*5),eq:155+round(n.gdp),units:n.units.slice(),laws:[1,0,0],lvl:[0,0,0],
+   mobilized:false,prepared:null,front:null,attack:null,threat:0,sol:0,history:[n.gdp],nextAI:12+n.id*3
+  }))
+ }
+}
+function random(){G.seed=(Math.imul(1664525,G.seed)+1013904223)>>>0;return G.seed/4294967296}
+function sample(list){return list[Math.floor(random()*list.length)]}
+function dateText(short=false,day=G?.day||0){
+ let d=new Date(Date.UTC(1936,0,1+day));
+ return d.getUTCDate()+' '+(short?['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек']:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'])[d.getUTCMonth()]+' '+d.getUTCFullYear()
+}
+function economy(i){
+ const s=faction(i),pool=lands(i).map(j=>G.prov[j]),trades=partners(i,'trade').length,wars=partners(i,'war').length;
+ const pop=sum(pool.map(p=>p.pop)),base=sum(pool.map(p=>p.base+4*p.b[0]));
+ const gdp=base*(1+s.lvl[0]*.05+(s.laws[0]?0:.08)+trades*((s.laws[2]?.02:.05)+(i===6?.04:0)));
+ const income=gdp*[1.25,1.82,2.55][s.tax]*(i===4?1.15:1)*(s.laws[2]?1.14:1)*(.75+s.stable/300);
+ const spend=pop*.62+sum(s.units.map((n,j)=>n*[1.05,2.3,1.6][j]))+wars*8+sum(pool.map(p=>p.b[2]*1.7+p.b[3]*2.5));
+ const balance=income-spend;
+ const sol=clamp(8+4.7*gdp/(pop||1)+s.lvl[2]+s.sol+(i===15?2:0)+(1-s.tax)*1.4-wars*.72,1,45);
+ const stability=[1.2,.24,-1.35][s.tax]-(s.laws[1]?.7:0)+(i===17?.6:0)-wars*.48+clamp((sol-14)*.12,-1,.7)-(s.money<0?3:0);
+ const growth=([.006,.003,.0004][s.tax]+(s.stable-60)*.00004-wars*.001-(s.money<0?.006:0));
+ const science=(4+sum(pool.map(p=>p.b[3]*9)))*(i===7?1.45:1);
+ const pp=(10+s.lvl[2]*2)*(i===9?1.5:1);
+ const reserve=pop*.12*(s.laws[1]?3:1)*(i===2?1.4:1);
+ const supply=sum(pool.map(p=>p.b[2]*24))*(i===11?1.5:1);
+ return {gdp,pop,income,spend,balance,sol,stability,growth,science,pp,reserve,supply,wars,trades}
+}
+const buildCost=(i,k)=>round(buildings[k][2]*(i===14?.8:1));
+function buildRate(p){
+ const s=faction(p.owner);
+ return 1+p.b[1]*.15+s.laws[0]*.25+s.lvl[0]*.1+(p.owner===0?.2:0)
+}
+function build(j,k){
+ const p=G.prov[j],s=faction(p.owner),cost=buildCost(p.owner,k);
+ if(s.money<cost||p.q.length>=5||p.b[k]+p.q.filter(o=>o.k===k).length>=10)return false;
+ s.money-=cost;p.q.push({k,remain:buildings[k][3],cost});return true
+}
+const recruitCost=(i,k)=>round(divisions[k][2]*(i===16?.75:1));
+function recruit(i,k,actual=true){
+ const s=faction(i),cost=recruitCost(i,k),[,,,men,eq]=divisions[k];
+ if(s.money<cost||s.manpower<men||s.eq<eq)return false;
+ if(actual){s.money-=cost;s.manpower-=men;s.eq-=eq;s.units[k]++}
+ return true
+}
+function research(i,k){
+ let s=faction(i),cost=45+s.lvl[k]*35;
+ if(s.lvl[k]>=3||s.science<cost)return false;
+ s.lvl[k]++;s.science-=cost;return true
+}
+function logistics(i,j){
+ const s=faction(i),idx=border(i,j)??capital(i);
+ if(idx===undefined)return 0;
+ return clamp(.49+.08*G.prov[idx].b[1]+(i===13?.15:0)+Math.min(.36,s.eq/(count(i)*12+1))-(s.money<0?.18:0),.1,1.2)
+}
+function power(i,j,atk){
+ const s=faction(i);
+ let strength=sum(s.units.map((n,k)=>n*divisions[k][atk?5:6]*([12,3,5][k]===i?[1.25,1.25,1.3][k]:1)));
+ let factor=atk?logistics(i,j):(.8+Math.min(.25,s.eq/500))*(i===1?1.25:1)*(1+.025*G.prov[j].b[1]);
+ if(atk&&s.front===j&&s.prepared===j)factor*=1.1;
+ if(!atk&&s.attack)factor*=.76;
+ else if(!atk&&s.front!==null&&owner(s.front)===i)factor*=s.front===j?1.22:.88;
+ else if(!atk&&s.front!==null&&border(owner(s.front),j)!==undefined)factor*=1.12;
+ if(!atk)factor/=1+.12*Math.max(0,idList.filter(n=>faction(n).attack&&owner(faction(n).attack.target)===i).length-1);
+ return strength*factor*(1+s.lvl[1]*.15+(s.laws[1]?0:.1))*(.79+s.stable*.0028)
+}
+function log(text,notify=false,war=false){
+ G.log.unshift({text,day:G.day,war});G.log.length=Math.min(65,G.log.length);
+ if(notify){toast(text);sound(war?'war':'notice')}
+}
+function truce(i,j){
+ G.treaties[pairKey(i,j)]={until:G.day+150};relate(i,j,-30);
+ for(let a of [i,j]){let s=faction(a);if(s.attack&&[i,j].includes(owner(s.attack.target)))s.attack=null}
+}
+function canWar(i,j){
+ let t=treaty(i,j);
+ return i!==j&&alive(i)&&alive(j)&&!t.war&&!t.pact&&!t.ally&&!(t.until>G.day)&&adjacent(i,j)
+}
+function declare(i,j,aggressor=true){
+ if(!canWar(i,j))return false;
+ G.treaties[pairKey(i,j)]={war:true,since:G.day};relate(i,j,-100);
+ if(aggressor){
+  faction(i).threat+=55;faction(i).stable=Math.max(0,faction(i).stable-4);
+  for(let k of neighbors(i))if(k!==j&&!treaty(i,k).ally)relate(i,k,rel(i,k)-16)
+ }
+ log(`${nations[i].name} вступает в войну с державой ${nations[j].name}.`,[i,j].includes(G.me),true);
+ if(j===G.me){G.speed=0;toast(nations[i].name+' объявляет вам войну! Время на паузе.')}
+ if(aggressor)for(let a of partners(j,'ally'))if(canWar(a,i))declare(a,i,false);
+ return true
+}
+function attack(i,j){
+ let s=faction(i);
+ if(border(i,j)===undefined||!treaty(i,owner(j)).war||s.attack||!count(i))return false;
+ s.attack={target:j,progress:0,days:0};s.front=j;
+ if(i===G.me||owner(j)===G.me)sound('war');
+ return true
+}
+function capture(i,j){
+ const old=owner(j),p=G.prov[j],s=faction(i),d=faction(old);
+ p.owner=i;p.base*=.94;p.q=[];s.front=j;s.prepared=null;s.attack=null;
+ s.eq+=20;s.threat+=25;d.stable=clamp(d.stable-9,0,100);
+ log(`${nations[i].name} занимает регион ${nations[j].name}.`,[old,i].includes(G.me),true);
+ if(!alive(old)){
+  d.attack=null;
+  if(old===G.me){G.speed=0;G.end='loss'}
+ }
+ for(let a of idList){
+  let u=faction(a);
+  if(u.attack&&(!treaty(a,owner(u.attack.target)).war||border(a,u.attack.target)===undefined))u.attack=null;
+  if(u.front!==null&&owner(u.front)!==a&&border(a,u.front)===undefined)u.front=null;
+  for(let b of idList)if(b>a&&treaty(a,b).war&&!adjacent(a,b))truce(a,b)
+ }
+}
+function fight(i){
+ const s=faction(i),a=s.attack;if(!a)return;
+ const j=a.target,b=owner(j),d=faction(b);
+ if(!alive(i)||border(i,j)===undefined||!treaty(i,b).war){s.attack=null;return}
+ let atk=power(i,j,true),def=power(b,j,false);
+ const ratio=atk/Math.max(1,def);
+ a.days++;
+ a.progress=clamp(a.progress+clamp((ratio-.81)*6,-3.5,7)+random()*.9-.45,0,100);
+ s.eq=Math.max(0,s.eq-.058*count(i));d.eq=Math.max(0,d.eq-.032*count(b));
+ if(a.days%12===0){
+  for(let k of [i,b]){
+   let u=faction(k),loss=count(k)*.09;
+   if(u.manpower>=loss)u.manpower-=loss;
+   else if(count(k)>1)u.units[u.units.findIndex(n=>n>0)]--
+  }
+ }
+ if(a.progress>=100)capture(i,j);
+ else if(a.days>=110||(a.days>=12&&a.progress<.55)){
+  s.attack=null;s.front=null;s.prepared=null;s.stable=clamp(s.stable-2,0,100);
+  log(`Наступление на регион ${nations[j].name} отбито.`,[i,b].includes(G.me),true)
+ }
+}
+// Периодические решения остальных правительств
+function aiTurn(i){
+ const s=faction(i);s.nextAI=G.day+22+Math.floor(random()*23);
+ const near=neighbors(i),war=partners(i,'war');
+ const vacant=lands(i).filter(j=>!G.prov[j].q.length);
+ if(vacant.length&&s.money>125){
+  let j=sample(vacant),b=G.prov[j].b;
+  let type=b[0]<4?0:sample([0,0,0,1,2,3].filter(k=>b[k]<(k===0?10:4)));
+  if(type!==undefined)build(j,type)
+ }
+ if(s.money>120&&count(i)<(war.length?34:20)&&random()<.68)recruit(i,sample([0,0,1,2]));
+ if(s.science>=45)research(i,sample([0,1,2]));
+ s.tax=s.money<45?2:s.stable<55?0:1;
+ if(s.attack)return;
+ if(war.length){
+  const targets=war.flatMap(b=>lands(b).filter(j=>border(i,j)!==undefined));
+  targets.sort((a,b)=>power(owner(a),a,false)-power(owner(b),b,false));
+  let j=targets[0];if(j===undefined)return;
+  if(power(i,j,true)>power(owner(j),j,false)*.87)attack(i,j);else s.front=border(i,j);
+  if(G.day-treaty(i,owner(j)).since>175&&random()<.29&&owner(j)!==G.me)truce(i,owner(j));
+  return
+ }
+ const threat=near.find(b=>canWar(i,b)&&faction(b).threat>=45&&rel(i,b)<16);
+ if(threat!==undefined&&partners(threat,'war').length<3&&random()<.24){declare(i,threat,false);return}
+ const rival=near.find(b=>b!==G.me&&canWar(i,b)&&rel(i,b)<-13&&G.day>125&&power(i,capital(b),true)>power(b,capital(b),false)*1.14);
+ if(rival!==undefined&&random()<.15){declare(i,rival);return}
+ const b=sample(near);if(b===undefined)return;
+ if(s.pp>=15&&rel(i,b)>-12&&rel(i,b)<92){
+  relate(i,b,rel(i,b)+12);s.pp-=15;
+  if(b!==G.me){
+   const t=contract(i,b);
+   if(rel(i,b)>=26)t.trade=true;
+   if(rel(i,b)>=62&&!t.ally&&partners(i,'ally').length<3&&partners(b,'ally').length<3){
+    t.ally=true;log(`Новый альянс — ${nations[i].name} и ${nations[b].name}.`)
+   }
+  }
+ }
+}
+const events=[
+ ['Забастовка на фабриках','Рабочие нескольких городов требуют повысить зарплаты. Совет министров ждёт вашего решения.','factory',[
+  ['Повысить зарплаты','−60 млн $ · +6 стабильности · +0,5 уровня жизни',{money:-60,stable:6,sol:.5}],
+  ['Созвать переговоры','−20 ПП · +3 стабильности',{pp:-20,stable:3}],
+  ['Отказать профсоюзам','−6 стабильности',{stable:-6}]]],
+ ['Банковский кризис','Закрытие крупных банков грозит остановить кредитование промышленности.','coin',[
+  ['Выкупить долги','−85 млн $ · +3 стабильности',{money:-85,stable:3}],
+  ['Ввести госгарантии','−30 ПП · −15 млн $',{pp:-30,money:-15}],
+  ['Дать рынку время','−5% базового ВВП · −3 стабильности',{base:-.05,stable:-3}]]],
+ ['Научный прорыв','Группа инженеров разработала новые станки. Как использовать открытие?','science',[
+  ['Внедрить на фабриках','−40 млн $ · +5% базового ВВП',{money:-40,base:.05}],
+  ['Опубликовать исследования','+45 очков науки',{science:45}],
+  ['Продать лицензии','+85 млн $',{money:85}]]],
+ ['Инцидент на границе','Патрули двух стран столкнулись у пограничного поста. Соседи ждут официального ответа.','flag',[
+  ['Отправить делегацию','−15 ПП · +20 к отношениям с мирными соседями',{pp:-15,rel:20}],
+  ['Усилить гарнизоны','+35 снаряжения · −15 к отношениям с мирными соседями',{eq:35,rel:-15}],
+  ['Остановить патрули','−2 стабильности · +10 ПП',{pp:10,stable:-2}]]],
+ ['Богатый урожай','Элеваторы заполнены. На внутреннем рынке падают цены на зерно.','food',[
+  ['Экспортировать излишки','+90 млн $',{money:90}],
+  ['Расширить продовольственную помощь','+4 стабильности · +0,6 уровня жизни',{stable:4,sol:.6}]]],
+ ['Реформа офицерской школы','Генеральный штаб предложил расширить программу обучения командиров.','rank',[
+  ['Открыть военную академию','−55 млн $ · +1 уровень военного дела (до 3)',{money:-55,mil:1}],
+  ['Пополнить резерв','+45 тыс. людских ресурсов',{manpower:45}]]]
+];
+function canChoose(e){return (e.money===undefined||e.money>=0||me().money>=-e.money)&&(e.pp===undefined||e.pp>0||me().pp>=-e.pp)}
+function choose(k){
+ let item=events[G.event][3][k],e=item[2];if(!canChoose(e))return;
+ for(let [a,b] of Object.entries(e)){
+  if(a==='base')lands(G.me).forEach(j=>{let p=G.prov[j];p.base=Math.max(1,p.base+(p.base+4*p.b[0])*b)});
+  else if(a==='rel')neighbors(G.me).filter(j=>!treaty(G.me,j).war).forEach(j=>relate(G.me,j,rel(G.me,j)+b));
+  else if(a==='mil')me().lvl[1]=Math.min(3,me().lvl[1]+b);
+  else me()[a]+=b
+ }
+ me().stable=clamp(me().stable,0,100);
+ log(events[G.event][0]+' — '+item[0].toLowerCase()+'.');
+ G.previous=G.event;G.event=null;G.nextEvent=G.day+65+Math.floor(random()*46)
+}
+function tick(){
+ G.day++;
+ for(let i of idList){
+  if(!alive(i))continue;
+  let s=faction(i),e=economy(i);
+  s.money+=e.balance/30;s.pp=Math.min(999,s.pp+e.pp/30);
+  s.manpower=Math.min(e.pop*50,s.manpower+e.reserve/30);
+  s.science+=e.science/30;s.eq+=e.supply/30;
+  s.stable=clamp(s.stable+e.stability/30,0,100);s.threat=Math.max(0,s.threat-.12);
+  for(let j of lands(i)){
+   const p=G.prov[j];p.pop*=1.000023;p.base=Math.max(.5,p.base*(1+e.growth/30));
+   if(p.q.length){
+    const q=p.q[0];q.remain-=buildRate(p);
+    if(q.remain<=0){
+     p.b[q.k]++;p.q.shift();
+     if(i===G.me)log(`Завершено строительство — ${buildings[q.k][0].toLowerCase()} (${nations[j].name}).`,true)
+    }
+   }
+  }
+  if(G.day%30===0){s.history.push(e.gdp);if(s.history.length>18)s.history.shift()}
+  if(i!==G.me&&G.day>=s.nextAI)aiTurn(i)
+ }
+ idList.forEach(fight);
+ if(G.end)return;
+ const e=economy(G.me);
+ if(!G.won&&(lands(G.me).length>=7||(e.gdp>=100&&e.sol>=16&&me().stable>=75&&e.trades>=3)||partners(G.me,'ally').length>=6)){
+  G.end='win';G.won=true;G.speed=0;sound('notice')
+ }else if(G.day>=G.nextEvent){
+  G.event=sample(events.map((_,k)=>k).filter(k=>k!==G.previous));sound('notice')
+ }
+}
+// Локальное сохранение. Разные площадки используют независимые ключи.
+const storagePrefix='derzhavy.vk.';
+const SAVE='campaign.3';
+let storageOK=true;
+function read(key){try{return localStorage.getItem(storagePrefix+key)}catch(_){storageOK=false;return null}}
+function write(key,data){try{localStorage.setItem(storagePrefix+key,data)}catch(_){storageOK=false}}
+function save(){if(G)write(SAVE,JSON.stringify(G))}
+function restore(){
+ try{
+  let g=JSON.parse(read(SAVE));
+  if(g?.version===3&&g.prov?.length===18&&g.states?.length===18&&nations[g.me]&&g.rels?.length===18&&Array.isArray(g.log)){G=g;G.speed=0;selected=capital(G.me)??G.me}
+ }catch(_){G=null}
+}
+// Паузы не меняют выбранную скорость. Площадка, вкладка и реклама
+// могут останавливать игру одновременно, а возобновляться по отдельности.
+const GRANT_KEY='derzhavy.grant', BREAK_KEY='derzhavy.nextAd';
+const GRANT_DELAY=5*60*1000, BREAK_DELAY=3*60*1000;
+let grantAt=Number(read(GRANT_KEY))||0, breakAt=Number(read(BREAK_KEY))||0;
+let sdk=null, sdkStatus='loading', adBusy=false;
+const holds=new Set();
+const suspended=()=>adBusy||holds.size>0||document.hidden;
+function updateActivity(){
+ const idle=suspended();
+ if(audio){
+  if(idle||!enabled)audio.suspend().catch(()=>{});
+  else audio.resume().catch(()=>{});
+ }
+}
+function hold(reason,value){
+ if(value===holds.has(reason))return;
+ if(value){holds.add(reason);save();pointers.clear()}
+ else holds.delete(reason);
+ updateActivity()
+}
+function setSDKStatus(status){
+ sdkStatus=status;
+ if(G&&view==='econ'&&!G.end)renderPanel()
+}
+function withTimeout(task,ms){
+ let timer;
+ const limit=new Promise((_,reject)=>{
+  timer=setTimeout(()=>reject(new Error('Сервис не ответил вовремя')),ms)
+ });
+ return Promise.race([task,limit]).finally(()=>clearTimeout(timer))
+}
+async function connectPlatform(){
+ const loaded=await sdkLoaded;
+ if(!loaded){setSDKStatus('unavailable');return}
+ try{
+  await initSDK();
+  setSDKStatus('ready');
+ }catch(error){
+  sdk=null;setSDKStatus('unavailable');
+  console.warn('Площадка недоступна. Игра продолжится без рекламы.',error)
+ }
+}
+function limitInterstitial(){
+ breakAt=Date.now()+BREAK_DELAY;
+ write(BREAK_KEY,String(breakAt))
+}
+function secondsLeft(){
+ grantAt=Math.max(grantAt,Number(read(GRANT_KEY))||0);
+ return Math.max(0,Math.ceil((grantAt-Date.now())/1000))
+}
+function grantOffer(){
+ const wait=secondsLeft();
+ if(wait){
+  const clock=`${Math.floor(wait/60)}:${String(wait%60).padStart(2,'0')}`;
+  return `<div class="grant-note">${ic('time',18)}Следующий грант через ${clock}</div>`
+ }
+ if(sdkStatus!=='ready'){
+  const msg=sdkStatus==='loading'?'Подключаем рекламу…':'Реклама сейчас недоступна. Можно продолжать игру.';
+  return `<div class="grant-note">${ic('coin',18)}<small>${msg}</small></div>`
+ }
+ return `<div class="grant-box">
+ ${btn('ad',ic('play',16)+'Реклама · +120 млн $ в казну','wide primary',blocked(adBusy))}
+ <small>Экстренный грант за просмотр видео. Раз в 5 минут.</small></div>`
+}
+// Только ответ от SDK может подтвердить награду. При повторном или запоздалом
+// ответе, смене кампании и досрочном закрытии зачисления нет.
+async function runAd(rewarded,credit){
+ if(!G||adBusy||suspended()||sdkStatus!=='ready'||!sdk)return 'unavailable';
+ const campaign=G;
+ let active=true,awarded=false;
+ function reward(){
+  if(!active||!rewarded||awarded||G!==campaign)return;
+  awarded=true;
+  credit()
+ }
+ adBusy=true;
+ save();pointers.clear();$('#tip').hidden=true;
+ $('#adWait').hidden=false;
+ updateActivity();
+ try{
+  const result=await withTimeout(requestAd(rewarded,reward),180000);
+  if(awarded||result==='shown')limitInterstitial();
+  return awarded?'rewarded':result
+ }catch(error){
+  if(awarded)limitInterstitial();
+  return awarded?'rewarded':'unavailable'
+ }finally{
+  active=false;adBusy=false;$('#adWait').hidden=true;
+  updateActivity()
+ }
+}
+function showRewardedAd(callback){
+ return runAd(true,callback)
+}
+async function showFullscreenAd(){
+ // Логическая пауза после завершения партии или выхода из длинной кампании.
+ if(!G||(!G.end&&G.day<90)||Date.now()<Math.max(breakAt,Number(read(BREAK_KEY))||0))return;
+ await runAd(false,null)
+}
+async function grant(){
+ if(adBusy||!G||G.end||secondsLeft())return;
+ const session=G;
+ let paid=false;
+ const result=await showRewardedAd(()=>{
+  if(paid||G!==session||secondsLeft())return;
+  paid=true;
+  me().money+=120;
+  grantAt=Date.now()+GRANT_DELAY;
+  write(GRANT_KEY,String(grantAt));
+  log('Экстренный грант за просмотр рекламы · +120 млн $.');
+  save()
+ });
+ if(G!==session)return;
+ refresh();
+ if(paid){toast('В казну поступило 120 млн $.');sound('notice')}
+ else if(!secondsLeft())toast(result==='skipped'?'Просмотр не засчитан. Грант не выдан.':'Реклама сейчас недоступна. Попробуйте позже.')
+}
+
+// Игры ВКонтакте. Площадка определяет приложение по контексту запуска.
+async function initSDK(){
+ const bridge=window.vkBridge;
+ if(!bridge||typeof bridge.send!=='function')throw new Error('Отсутствует VK Bridge');
+ if(typeof bridge.isEmbedded==='function'&&!bridge.isEmbedded()&&
+    !new URLSearchParams(location.search).has('vk_app_id'))throw new Error('Запустите игру во ВКонтакте');
+ bridge.subscribe(event=>{
+  const type=event.detail?.type;
+  if(type==='VKWebAppViewHide')hold('platform',true);
+  if(type==='VKWebAppViewRestore')hold('platform',false)
+ });
+ const init=await withTimeout(bridge.send('VKWebAppInit'),12000);
+ if(init?.result===false)throw new Error('ВКонтакте не подтвердил запуск');
+ sdk=bridge
+}
+async function requestAd(rewarded,credit){
+ const params={ad_format:rewarded?'reward':'interstitial'};
+ const available=await withTimeout(sdk.send('VKWebAppCheckNativeAds',params),6000);
+ if(available?.result!==true||holds.size||document.hidden)return 'unavailable';
+ const response=await sdk.send('VKWebAppShowNativeAds',params);
+ if(response?.result!==true)return rewarded?'skipped':'unavailable';
+ if(rewarded)credit();
+ return 'shown'
+}
+
+// Звуковые эффекты синтезируются после первого нажатия
+let audio=null,enabled=read('derzhavy.sound')!=='0';
+function audioStart(){
+ if(!enabled||suspended())return;
+ try{
+  if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='suspended')audio.resume().catch(()=>{})
+ }catch(_){}
+}
+function sound(type='click'){
+ if(!enabled||!audio||suspended())return;
+ function tone(start,end,dur,amp,delay=0,wave='sine'){
+  let t=audio.currentTime+delay,osc=audio.createOscillator(),gain=audio.createGain();
+  osc.type=wave;osc.frequency.setValueAtTime(start,t);osc.frequency.exponentialRampToValueAtTime(end,t+dur);
+  gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(amp,t+.009);gain.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  osc.connect(gain);gain.connect(audio.destination);osc.start(t);osc.stop(t+dur)
+ }
+ if(type==='war'){
+  tone(120,28,.7,.32,0,'triangle');tone(89,26,.85,.31,.29,'triangle');
+  let b=audio.createBuffer(1,Math.floor(audio.sampleRate*.7),audio.sampleRate),a=b.getChannelData(0);
+  for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.exp(-i*7/a.length)*.45;
+  let src=audio.createBufferSource(),filter=audio.createBiquadFilter();
+  src.buffer=b;filter.type='lowpass';filter.frequency.value=670;src.connect(filter);filter.connect(audio.destination);src.start()
+ }else if(type==='notice'){tone(493,493,.27,.062);tone(740,740,.58,.07,.115)}
+ else{tone(530,195,.084,.068,0,'triangle');tone(1270,780,.05,.024)}
+}
+
+
+// Интерфейс: один обработчик действий, сохранение прокрутки при ходе времени.
+const pageTitles={home:'Сводка державы',econ:'Экономика и стройка',gov:'Правительство и законы',science:'Технологии',dip:'Дипломатия',army:'Военное дело',book:'Журнал событий'};
+const pageIcons={home:'flag',econ:'factory',gov:'gov',science:'science',dip:'hand',army:'army',book:'book'};
+let province=0,tabTarget=0,toastTimer,prevSpeed=1,prevPanel='';
+function toast(message){
+ const t=$('#toast');t.textContent=message;t.hidden=false;clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.hidden=true,3200)
+}
+function update(where,html){
+ const el=$(where);
+ if(el.raw===html)return;
+ el.raw=html;
+ if(where==='#header'&&G&&el.querySelector('#nationBtn')){
+  const cur=document.createElement('header');cur.id='header';cur.innerHTML=html;reconcile(el,cur);return
+ }
+ const scroll=el.querySelector('.scroll'),top=scroll?.scrollTop||0;
+ if(where==='#panel'&&prevPanel===view&&el.querySelector('.inner')&&html){
+  const temp=document.createElement('template');temp.innerHTML=html;
+  const next=temp.content.querySelector('.inner');
+  if(next){
+   reconcile(el.querySelector('.inner'),next);
+   el.querySelector('.scroll').scrollTop=top;return
+  }
+ }
+ el.innerHTML=html;
+ if(where==='#panel')prevPanel=view
+}
+function reconcile(el,next){
+ if(el.isEqualNode(next))return;
+ if(el.nodeName!==next.nodeName||el.nodeType===3||el.nodeName==='svg'){el.replaceWith(next.cloneNode(true));return}
+ if(el===document.activeElement&&el.nodeName==='SELECT')return;
+ for(const {name} of [...el.attributes])if(!next.hasAttribute(name))el.removeAttribute(name);
+ for(const {name,value} of next.attributes)if(el.getAttribute(name)!==value)el.setAttribute(name,value);
+ while(el.childNodes.length>next.childNodes.length)el.lastChild.remove();
+ for(let i=0;i<next.childNodes.length;i++){
+  if(!el.childNodes[i])el.append(next.childNodes[i].cloneNode(true));else reconcile(el.childNodes[i],next.childNodes[i])
+ }
+}
+const row=(a,b,cl='')=>`<div class="line"><span>${a}</span><b class="${cl}">${b}</b></div>`;
+const stat=(g,a,b)=>`<div class="stat"><span class="iconText">${ic(g,21)}${a}</span><b>${b}</b></div>`;
+const section=(g,label)=>`<h3 class="section">${ic(g)}${label}</h3>`;
+const blocked=v=>v?'disabled':'';
+const bar=(value,cl='')=>`<div class="progress ${cl}"><span style="width:${clamp(value,0,100)}%"></span></div>`;
+const multi=(act,main,sub,disable=false,cl='secondary')=>btn(act,`<b>${main}</b><small>${sub}</small>`,cl+' multi',blocked(disable));
+const options=(type,list,id)=>`<div class="select"><select data-select="${type}" aria-label="Регион">${list.map(i=>`<option value="${i}" ${i===id?'selected':''}>${nations[i].name}${G&&owner(i)!==i?' · '+nations[owner(i)].name:''}</option>`).join('')}</select>${ic('next')}</div>`;
+const sep='<div class="rule"></div>';
+function tabs(){
+ return '<div class="mapTabs">'+['Политическая','ВВП','Отношения'].map((t,i)=>btn('mode:'+i,ic(['map','chart','hand'][i],19)+t,mode===i?'active':'',`title="${t}" aria-label="${t}"`)).join('')+'</div>'
+}
+function renderHeader(){
+ let tools=`<div id="tools">${G?'':`<div class="date">${ic('cal')}1 января 1936</div><div class="divider"></div>`}${ib('sound',enabled?'sound':'mute',enabled?'Выключить звук':'Включить звук')}${ib('settings','gear','Настройки и меню')}</div>`;
+ const legend=$('#legend');legend.hidden=!mode;
+ if(mode)legend.innerHTML=mode===1?'<small>ВВП, млрд $</small><div class="scale" style="background:linear-gradient(90deg,#955d49,#c79956,#a0a961,#47977c,#217d88)"></div><small class="around"><span>до 28</span><span>40</span><span>61+</span></small>':'<small>Отношения</small><div class="scale" style="background:linear-gradient(90deg,#b34642,#ae7d59,#91969a,#6aa16e,#21865e)"></div><small class="around"><span>−100</span><span>0</span><span>+100</span></small>';
+ if(!G){
+  update('#header',`<div id="brand">${emblem()}ДЕРЖАВЫ</div>${tabs()}${tools}`);
+  update('#maptop','');update('#toolbar','');update('#hud','');update('#feed','');
+  $('#help').innerHTML=ic('help')+'Как играть';
+  $('#hint').innerHTML=ic('mouse',19)+'Выберите державу на карте';$('#hint').hidden=false;
+  return
+ }
+ const e=economy(G.me),s=me();
+ let stats=[
+  ['coin','Казна',num(s.money)+' млн $',s.money<0?'bad':''],
+  ['chart','Баланс / мес.',sign(e.balance,1)+' млн',e.balance<0?'bad':'good'],
+  ['factory','ВВП',num(e.gdp,1)+' млрд'],
+  ['food','Ур. жизни',num(e.sol,1)],
+  ['shield','Стабильность',num(s.stable)+'%',s.stable<40?'bad':''],
+  ['gov','Полит. власть',Math.floor(s.pp)+' ПП'],
+  ['pop','Резерв',num(s.manpower)+' тыс.']
+ ].map(([g,label,value,cl])=>btn('page:home',`<span class="iconText">${ic(g,17)}${label}</span><b class="${cl||''}">${value}</b>`,'resource',`title="${label}"`)).join('');
+ update('#header',btn('page:home',flag(G.me,40)+nations[G.me].name,'','id="nationBtn"')+`<div id="stats">${stats}</div>`+tools);
+ update('#maptop',tabs());$('#hint').hidden=true;$('#help').innerHTML=ic('help',22);
+ update('#hud','<div class="turn float"><div class="date">'+ic('cal',18)+dateText(innerWidth<1000)+'</div>'+[0,1,2,3].map(k=>btn('speed:'+k,k?k+'×':ic('pause',18),G.speed===k?'active':'',`title="${k?'Скорость '+k:'Пауза'}" aria-label="${k?'Скорость '+k:'Пауза'}"`)).join('')+'</div>');
+ let labels=mobile()?['Стройка','Законы','Наука','Связи','Армия','Журнал']:['Экономика','Законы','Наука','Дипломатия','Армия','Журнал'];
+ update('#toolbar','<div class="float">'+['econ','gov','science','dip','army','book'].map((page,i)=>btn('page:'+page,ic(pageIcons[page],24)+labels[i],view===page?'active':'',`aria-label="${pageTitles[page]}"`)).join('')+'</div>');
+ const wars=partners(G.me,'war');
+ let note=wars.length?btn('wars',ic('army')+'Война · '+wars.map(i=>nations[i].name).join(', '),'float'):G.day===0?btn('page:home',ic('flag')+'Цели кампании','float'):'';
+ update('#feed',view?'':note)
+}
+function selectionCard(){
+ const n=nations[selected];
+ return `<div class="scroll"><div id="portrait">${portrait(selected)}</div><div id="choice">
+ <div class="around">${ib('prev','prev','Предыдущая держава','bare')}<h1>${n.name}</h1>${ib('next','next','Следующая держава','bare')}</div>
+ <p class="sub">${n.gov}</p><div class="flourish"></div>
+ <div class="cstats">${stat('pop','Население',num(n.pop,1)+' млн')}${stat('chart','ВВП',num(n.gdp,1)+' млрд $')}${stat('army','Армия',count(selected)+' дивизий')}</div>
+ <div id="bonus">${ic(n.icon,32)}<div><strong>${n.trait}</strong><p class="good">${n.bonus}</p></div></div>
+ <div class="pair">${btn('begin',ic('flag',22)+'Начать кампанию','wide primary')}${btn('list',ic('list')+'Все державы <small>18</small>','wide listBtn','aria-label="Все державы"')}</div></div></div>`
+}
+function overview(){
+ const s=me(),e=economy(G.me),n=nations[G.me],wars=partners(G.me,'war');
+ const h=s.history.concat(e.gdp),min=Math.min(...h),range=Math.max(1,Math.max(...h)-min);
+ let curve=h.map((a,k)=>`${k?'L':'M'}${k*288/(h.length-1)} ${61-(a-min)*51/range}`).join('');
+ return `<h3 class="headline">${flag(G.me,39)}${n.name}</h3><small>${n.gov} · ${n.bonus}</small>
+ ${wars.length?`<div class="group">${section('army','Войны')}<div class="stack">${wars.map(i=>countryEntry(i)).join('')}</div></div>`:''}
+ ${section('star','Пути к победе')}
+ <p>Достаточно выполнить одно условие.</p>
+ ${row('Регионы под контролем',lands(G.me).length+' / 7')}${bar(lands(G.me).length/7*100)}
+ ${row('Действующие альянсы',partners(G.me,'ally').length+' / 6')}${bar(partners(G.me,'ally').length/6*100)}
+ ${row('ВВП, млрд $',num(e.gdp,1)+' / 100')}${bar(e.gdp)}
+ <small>Для экономической победы также нужны 3 торговых договора, стабильность 75% и уровень жизни 16.</small>
+ ${section('chart','Состояние державы')}
+ ${row('Население',num(e.pop,2)+' млн')}${row('Уровень жизни',num(e.sol,1))}${row('Стабильность',num(s.stable,1)+'%')}
+ ${row('Политическая власть',Math.floor(s.pp)+' ПП')}${row('Резерв',num(s.manpower,1)+' тыс.')}${row('Наука',Math.floor(s.science))}
+ ${row('Торговые договоры',e.trades)}
+ <div class="sparkwrap"><small>ВВП за ${Math.max(1,h.length-1)} мес. · млрд $</small>${svg(`<path d="${curve}L288 68H0Z" fill="#79cea324"/><path d="${curve}" fill="none" stroke="#84d2a1" stroke-width="2"/>`,288,70,'0 0 288 70')}</div>
+ ${btn('help','Как играть','wide secondary')}`
+}
+function economyView(){
+ if(!own(province))province=capital(G.me);
+ let p=G.prov[province],s=me(),e=economy(G.me),q=p.q;
+ let list=buildings.map(([name,g,c,time,desc],k)=>{
+  let max=p.b[k]+q.filter(o=>o.k===k).length>=10,cost=buildCost(G.me,k);
+  return `<div class="group"><div class="line"><b class="iconText"><em>${ic(g,22)}</em>${name}</b><em>× ${p.b[k]}</em></div><small>${desc}</small>
+  ${btn('build:'+k,max?'Достигнут предел':`Строить · ${cost} млн $ · ${Math.ceil(time/buildRate(p))} дн.`,'secondary wide',blocked(s.money<cost||q.length>=5||max))}</div>`
+ }).join('');
+ return `${row('Доходы в месяц',num(e.income,1)+' млн $','good')}${row('Расходы в месяц',num(e.spend,1)+' млн $','bad')}
+ ${row('Рост базового ВВП',sign(e.growth*100,2)+'% / мес.')}
+ <div class="seg">${['Низкие','Средние','Высокие'].map((t,i)=>btn('tax:'+i,t,i===s.tax?'active':'')).join('')}</div>
+ <small>Налоги · ${['щадящие','умеренные','повышенные'][s.tax]}. Стабильность ${sign(e.stability,1)} п. п. в месяц.</small>
+ ${grantOffer()}${section('factory','Строительство')}${options('province',lands(G.me),province)}
+ ${row('Очередь региона',q.length+' / 5')}
+ ${q.map((o,k)=>`<div class="line"><span>${k+1}. ${buildings[o.k][0]}</span><small>${Math.ceil(o.remain/buildRate(p))} дн.</small>${ib('cancel:'+k,'close','Отменить и вернуть остаток стоимости','bare',16)}</div>${!k?bar((1-o.remain/buildings[o.k][3])*100):''}`).join('')}
+ ${list}`
+}
+function lawView(){
+ const s=me();return `${row('Политическая власть',Math.floor(s.pp)+' ПП')}${row('Прирост за месяц',sign(economy(G.me).pp)+' ПП')}
+ <small>Смена закона стоит 35 ПП.</small>`+policies.map(([name,g,...laws],k)=>`<div class="group">${section(g,name)}<div class="stack">${laws.map(([a,b],v)=>multi(`law:${k}:${v}`,(s.laws[k]===v?'✓ ':'')+a,b,s.laws[k]!==v&&s.pp<35,s.laws[k]===v?'secondary chosen entry':'soft')).join('')}</div></div>`).join('')
+}
+function scienceView(){
+ let s=me();return `${row('Очки науки',Math.floor(s.science))}${row('Прирост за месяц',sign(economy(G.me).science,1))}<small>Каждый уровень даёт постоянный бонус.</small>`+techs.map(([title,icon,levels,desc],k)=>{
+  let v=s.lvl[k],price=45+v*35;
+  return `<div class="group">${section(icon,title)}<small>${desc}</small>${levels.map((l,i)=>row(`${i+1}. ${l}`,i<v?'Изучено':i===v?price+' очк.':'Закрыто',i<v?'good':'muted')).join('')}${v<3?btn('research:'+k,'Исследовать · '+price,'secondary wide',blocked(s.science<price)):''}</div>`
+ }).join('')
+}
+function armyView(){
+ const s=me(),e=economy(G.me),list=neighbors(G.me).flatMap(i=>lands(i).filter(j=>border(G.me,j)!==undefined));
+ if(!list.includes(tabTarget))tabTarget=s.attack?.target??list.find(i=>treaty(G.me,owner(i)).war)??list[0];
+ return `${row('В строю',count(G.me)+' див.')}${row('Людские ресурсы',num(s.manpower,1)+' тыс.')}${row('Пополнение',sign(e.reserve,1)+' тыс. / мес.')}${row('Снаряжение',num(s.eq)+' ед.')}${row('Производство',sign(e.supply)+' ед. / мес.')}
+ ${list.length?`<div class="group">${section('flag','Граница и фронт')}${options('target',list,tabTarget)}${frontUI(tabTarget)}${btn('foreign:'+tabTarget,'К дипломатии','soft wide')}</div>`:''}
+ ${section('rank','Найм дивизий')}
+ ${divisions.map(([t,g,c,m,q,a,d],k)=>`<div class="group">${row(`<b class="iconText">${ic(g,22)}${t}</b>`,s.units[k]+' див.')}<small>Атака ${a} · Защита ${d}</small><small>${m} тыс. чел. · ${q} ед. снаряжения</small>${btn('hire:'+k,`Нанять · ${recruitCost(G.me,k)} млн $`,'wide secondary',blocked(!recruit(G.me,k,false)))}</div>`).join('')}
+ ${sep}${btn('defend','Оборонять регион · '+nations[province].name,'wide soft',blocked(s.attack))}<small>Выберите свой регион на карте. Гарнизон усилит его защиту на 22%.</small>`
+}
+function frontUI(j){
+ let s=me(),a=s.attack,i=owner(j),t=treaty(G.me,i),b=faction(i).attack,close=border(G.me,j)!==undefined;
+ if(!close)return '<small>Для наступления нужна общая граница.</small>';
+ const atk=power(G.me,j,true),def=power(i,j,false);
+ return `${row('Снабжение',num(logistics(G.me,j)*100)+'%')}${row('Наша атака / их защита',num(atk)+' / '+num(def),atk>=def?'good':'bad')}
+ ${b&&own(b.target)?`<p class="bad">Атакован регион ${nations[b.target].name} · ${num(b.progress)}%</p>${bar(b.progress)}${btn('defend:'+b.target,'Усилить оборону','secondary wide',blocked(a))}`:''}
+ ${a?`${row('Захват · '+nations[a.target].name,num(a.progress)+'%')}${bar(a.progress)}${btn('stop','Остановить наступление','danger wide')}`:
+ `<div class="stack">${btn('deploy:'+j,s.front===j?'Войска на границе':'К границе · +10% к атаке','secondary',blocked(s.front===j))}${t.war?btn('attack:'+j,'В наступление','danger'):''}</div>`}`
+}
+function countryEntry(i){
+ const r=rel(G.me,i),t=treaty(G.me,i);
+ return btn('foreign:'+capital(i),`<span class="iconText">${flag(i,29)}${nations[i].name}</span><small class="${t.war?'bad':r>19?'good':''}">${t.war?'Война':t.ally?'Альянс':t.pact?'Пакт':t.trade?'Торговля':sign(r)}</small>`,'entry soft')
+}
+const dipActions=[
+ ['Улучшить отношения',15,-100,'',''],
+ ['Торговое соглашение',20,10,'trade','ВВП растёт у обеих сторон'],
+ ['Пакт о ненападении',25,25,'pact','Исключает войну между сторонами'],
+ ['Создать альянс',35,55,'ally','Союзники с общей границей вступятся при нападении']
+];
+function diplomacy(){
+ if(own(selected)){
+  let near=neighbors(G.me);
+  return '<p>Выберите державу в списке или на карте.</p>'+[near,idList.filter(i=>alive(i)&&i!==G.me&&!near.includes(i))].map((list,j)=>list.length?section(j?'map':'flag',j?'Другие державы':'Соседи')+`<div class="stack">${list.map(countryEntry).join('')}</div>`:'').join('')
+ }
+ let j=selected,i=owner(j),s=me(),e=economy(i),t=treaty(G.me,i),n=nations[i],r=rel(G.me,i),near=border(G.me,j)!==undefined;
+ const allies=partners(i,'ally').map(k=>nations[k].name);
+ let actions=dipActions.map(([title,price,need,tag,desc],k)=>{
+  let signed=tag&&t[tag],opt=signed?['','Расторгнуть договор','Разорвать пакт','Покинуть альянс'][k]:'';
+  return multi('dip:'+k,signed?'✓ '+['','Торговое соглашение','Пакт о ненападении','Альянс'][k]:title,signed?opt+' · −20 отношений':`${price} ПП · ${k===0?`+${G.me===10?35:25} к отношениям`:`от +${need} отношений. ${desc}`}`,!signed&&(s.pp<price||r<need||(!k&&r===100)),signed?'secondary entry chosen':'secondary')
+ }).join('');
+ return `<h3 class="headline">${flag(i,39)}${n.name}</h3><small>${n.gov} · ${near?'Общая граница':'Нет общей границы с регионом'}${i!==j?'<br>Регион — '+nations[j].name:''}</small>
+ ${row('Отношения',sign(r),r>=20?'good':r<0?'bad':'')}${bar((r+100)/2,'relation')}
+ <small class="around"><span>−100</span><span>${t.war?'Война':t.ally?'Союзники':r>=30?'Дружественные':r<0?'Напряжённые':'Нейтральные'}</span><span>+100</span></small>
+ ${stat('pop','Население',num(e.pop,1)+' млн')}${stat('chart','ВВП',num(e.gdp,1)+' млрд $')}${stat('army','Армия',count(i)+' див.')}
+ <small>Союзники — ${allies.join(', ')||'нет'}</small>
+ ${t.war?`<div class="group">${section('army','Военные действия')}${frontUI(j)}${btn('peace','Заключить мир · 35 ПП','wide secondary',blocked(s.pp<35||G.day-t.since<20))}<small>Мир доступен через 20 дней войны. Перемирие действует 150 дней.</small></div>`:
+ `${row('Ваша власть',Math.floor(s.pp)+' ПП')}<div class="stack">${actions}${near?btn('deploy:'+j,s.front===j?'Войска на границе':'К границе · +10% к атаке','soft',blocked(s.front===j||s.attack)):''}
+ ${btn('war',ic('army')+'Объявить войну · 25 ПП','danger',blocked(!canWar(G.me,i)||s.pp<25))}
+ <small>${!adjacent(G.me,i)?'Нужна общая граница.':t.ally||t.pact?'Войну блокирует пакт или альянс.':t.until>G.day?'Перемирие до '+dateText(true,t.until):'Война снизит стабильность и встревожит соседей.'}</small></div>`}
+ ${sep}${btn('allDip','Все державы','soft wide')}`
+}
+function renderPanel(){
+ const panel=$('#panel');
+ panel.hidden=!!G&&!view;
+ if(!G){update('#panel',selectionCard());return}
+ if(!view){update('#panel','');return}
+ if(!own(province)&&alive(G.me))province=capital(G.me);
+ const bodies={home:overview,econ:economyView,gov:lawView,science:scienceView,dip:diplomacy,army:armyView,book:()=>G.log.map(o=>`<div class="log"><small>${dateText(true,o.day)}</small><span class="${o.war?'bad':''}">${o.text}</span></div>`).join('')};
+ const html=bodies[view]();
+ update('#panel',`<div class="heading"><h2>${ic(pageIcons[view])}${pageTitles[view]}</h2>${ib('closePanel','close','Закрыть','bare')}</div><div class="inner scroll">${html}</div>`)
+}
+function dialog(type){
+ modal=type;$('#tip').hidden=true;
+ const layer=$('#layer');layer.hidden=!type;
+ for(const el of document.querySelectorAll('body>header,body>aside,body>nav,body>button,body>div:not(#layer):not(#toast)'))el.inert=!!type;
+ if(!type){layer.innerHTML='';return}
+ let title='',content='',fixed=false;
+ if(type==='list'){
+  title='Выбор державы';
+  content=`<div class="stack">${nations.map(n=>btn('select:'+n.id,`<span class="iconText">${flag(n.id)}${n.name}</span><small>${num(n.gdp,1)} млрд $ · ${count(n.id)} див.</small>`,'entry soft '+(selected===n.id?'chosen':''))).join('')}</div>`
+ }else if(type==='settings'){
+  title='Меню игры';
+  content=`<div class="stack">${btn('dismiss',G?'Вернуться к игре':'К выбору державы','primary')}${btn('sound',ic(enabled?'sound':'mute')+(enabled?'Выключить звук':'Включить звук'),'secondary')}${btn('help',ic('help')+'Как играть','secondary')}${btn('resetMap',ic('focus')+'Сбросить масштаб карты','secondary')}${G?btn('save',ic('book')+'Сохранить игру','secondary')+btn('new','Новая игра','danger'):''}</div>${sep}<small>${storageOK?'Автосохранение в этом браузере. При загрузке игра ставится на паузу.':'Хранилище недоступно. Прогресс сохранится только до закрытия игры.'}</small>`
+ }else if(type==='new'){
+  title='Новая игра';content=`<p>Вернуться к выбору державы? Текущая кампания будет заменена после начала новой.</p><div class="buttons">${btn('dismiss','Отмена','soft')}${btn('restart','К выбору державы','primary')}</div>`
+ }else if(type==='help'){
+  title='Как играть';content=`<p><em>Выберите державу</em> на карте или в списке. Посмотрите её бонус и начните кампанию. Вы стартуете на паузе.</p>
+ <p><em>Победа.</em> Контролируйте 7 регионов, создайте 6 альянсов или доведите ВВП до 100 млрд $ при уровне жизни от 16, стабильности от 75% и трёх торговых договорах. Нажмите на свой флаг для проверки целей.</p>
+ <p><em>Ход времени.</em> Нажмите 1×, 2× или 3×. Пробел ставит игру на паузу и продолжает её. Время останавливается при выборе ответа на событие и уходе со страницы.</p>
+ <p><em>Карта.</em> Перетаскивайте одним пальцем или мышью. Два пальца или колесо меняют масштаб. Прицел возвращает к выбранной стране. На карте отношений ваша держава отмечена синим.</p>
+ <p><em>Экономика.</em> Начните с фабрики и научного центра. В каждом регионе своя очередь. Баланс за 30 дней начисляется ежедневно. Высокие налоги сдерживают рост и снижают стабильность. При долгах страдают снабжение и уровень жизни через ВВП.</p>
+ <p><em>Дипломатия.</em> Выберите чужой регион, улучшайте отношения за политическую власть и заключайте договоры. Соседи способны объединиться против агрессора.</p>
+ <p><em>Война.</em> Нанимайте дивизии, держите запас снаряжения. Выберите пограничный регион, направьте войска к границе, объявите войну и начните наступление. Действует одна полевая армия. При захвате регион переходит под ваше управление. Потеря последнего региона завершает игру.</p>
+ <p><em>Сохранение.</em> Прогресс сохраняется автоматически на этом устройстве.</p>${btn('dismiss','Понятно','wide primary')}`
+ }else if(type==='event'){
+  let [name,body,icon,choices]=events[G.event];title=ic(icon,24)+name;fixed=true;
+  content=`<p><em>${dateText()}</em></p><p>${body}</p><div class="stack">${choices.map(([a,b,e],k)=>multi('choose:'+k,a,b,!canChoose(e))).join('')}</div>`
+ }else if(type==='war'){
+  title='Объявление войны';
+  content=`<p>Противник — <em>${nations[owner(selected)].name}</em>. Объявление войны стоит 25 ПП, снижает стабильность на 4 и прекращает двустороннюю торговлю.</p><p>Союзники противника и соседи могут вступить в войну против вас.</p><div class="buttons">${btn('dismiss','Отмена','secondary')}${btn('confirmWar','Объявить войну','danger')}</div>`
+ }else if(type==='end'){
+  let win=G.end==='win';fixed=true;title=win?'Победа державы':'Поражение';
+  content=`<h3 class="headline">${flag(G.me)}${nations[G.me].name}</h3><p>${dateText()} · ${G.day} дн. кампании</p><p>${win?'Вы достигли цели кампании. Можно продолжить управление государством в свободном режиме.':'Потерян последний регион. Попробуйте другую стратегию развития или выберите новую страну.'}</p><div class="stack">${win?btn('continue','Продолжить игру','primary'):''}${btn('restart','Новая игра','secondary')}</div>`
+ }else if(type==='ad'){
+  title='Экстренный грант';
+  content=`<p>Посмотрите рекламное видео до конца, чтобы получить <em>120 млн $ в игровую казну</em>.</p><p>Повторный грант доступен через 5 минут. Можно продолжить игру без рекламы.</p><div class="stack">${btn('grant',ic('play',16)+'Смотреть рекламу · +120 млн $','wide primary')}${btn('dismiss','Продолжить без гранта','wide secondary')}</div>`
+ }
+ layer.innerHTML=`<div class="box" role="dialog" aria-modal="true"><div class="heading"><h2>${title}</h2>${fixed?'':ib('dismiss','close','Закрыть','bare')}</div><div class="inner scroll">${content}</div></div>`
+}
+function visibleForce(j){
+ let i=owner(j),s=faction(i);
+ return (own(j)||treaty(G.me,i).war||view==='army')&&(s.front===j||capital(i)===j)
+}
+function drawMarker(c,j){
+ let i=owner(j),txt=mode===1?num(economy(i).gdp,1)+' млрд':mode===2?(own(j)?'МЫ':sign(rel(G.me,i))):count(i)+' див.';
+ c.fillStyle='#101d2bea';c.strokeStyle=own(j)?'#f4c882':'#c3c4bb';c.lineWidth=1;
+ c.font='bold 13px Arial,sans-serif';let w=c.measureText(txt).width+16;
+ c.fillRect(-w/2,23,w,21);c.strokeRect(-w/2,23,w,21);
+ c.textAlign='center';c.fillStyle='#f9eacf';c.fillText(txt,0,38)
+}
+function drawOperations(c){
+ for(let i of idList){
+  let s=faction(i),j=s.front;if(j===null||!alive(i)||owner(j)===i)continue;
+  let src=border(i,j);if(src===undefined)continue;
+  let a=nations[src],b=nations[j],war=s.attack;
+  const angle=Math.atan2(b.y-a.y,b.x-a.x),len=Math.hypot(b.y-a.y,b.x-a.x);
+  c.save();c.translate(a.x,a.y);c.rotate(angle);
+  let end=len*(war?.52+.37*war.progress/100:.42),clr=war?'#fa7054':'#efce87';
+  let path=new Path2D();path.moveTo(34,0);path.lineTo(end,0);
+  stroke(c,path,'#1e1821',7);stroke(c,path,clr,4,war?[]:[5,6]);
+  let head=new Path2D('M0 -9L18 0 0 9Z');c.translate(end,0);c.fillStyle=clr;c.fill(head);stroke(c,head,'#37222a',1.5);
+  if(war){
+   c.rotate(-angle);c.fillStyle='#111925';c.fillRect(-31,-28,62,21);
+   c.fillStyle=clr;c.fillRect(-30,-11,60*war.progress/100,3);
+   c.fillStyle='white';c.textAlign='center';c.font='bold 13px Arial';c.fillText(num(war.progress)+'%',0,-14)
+  }
+  c.restore()
+ }
+}
+function refresh(){
+ if(G?.end==='loss'){view='';renderHeader();draw();if(modal!=='end')dialog('end');return}
+ renderHeader();renderPanel();draw();
+ if(G?.end&&modal!=='end')dialog('end');
+ else if(G&&G.event!==null&&modal!=='event')dialog('event')
+}
+function resize(reset=false){
+ if(!G)document.documentElement.style.setProperty('--lift',($('#panel').offsetHeight+22)+'px');
+ fit(reset)
+}
+function panelTo(page){
+ view=page;
+ if(G&&page==='army'&&!own(selected)&&border(G.me,selected)!==undefined)tabTarget=selected;
+ renderHeader();renderPanel();draw();
+ const sc=$('#panel .scroll');if(sc)sc.scrollTop=0
+}
+function focusIfHidden(i,force=false){
+ let n=nations[i],x=screenX(n.x),y=(n.y-camY)*scale+focalY;
+ let left=G?0:$('#panel').offsetWidth+34;
+ if(mobile()||force||x<left+50||x>cw-60||y<62||y>ch-(G?100:58)||G&&view&&x<415)centerCountry(i)
+}
+function pick(i,force=false){
+ if(i<0){if(G)panelTo('');return}
+ selected=i;hover=-1;$('#tip').hidden=true;
+ if(!G){renderPanel();resize();focusIfHidden(i,force);draw();return}
+ if(own(i)){province=i;panelTo('econ')}
+ else{tabTarget=i;panelTo('dip')}
+ focusIfHidden(i,force)
+}
+function changeSpeed(k){
+ if(!G||modal||suspended())return;
+ G.speed=k;if(k>0)prevSpeed=k;
+ renderHeader()
+}
+function dipAct(k){
+ const i=owner(selected),t=contract(G.me,i),r=rel(G.me,i),[,price,need,tag]=dipActions[k];
+ if(t.war||i===G.me)return;
+ if(tag&&t[tag]){
+  t[tag]=false;relate(G.me,i,r-20);log('Расторгнут договор с державой '+nations[i].name+'.',true)
+ }else if(me().pp>=price&&r>=need){
+  me().pp-=price;
+  if(tag)t[tag]=true;
+  relate(G.me,i,r+(tag?4:G.me===10?35:25));
+  log(['Улучшены отношения','Заключён торговый договор','Подписан пакт о ненападении','Создан альянс'][k]+' · '+nations[i].name,true)
+ }
+}
+async function act(action){
+ if(suspended())return;
+ let [cmd,arg,extra]=action.split(':'),k=Number(arg),v=Number(extra),s=G?me():null;
+ if(modal&&['event','end'].includes(modal)&&!['choose','restart','continue'].includes(cmd))return;
+ switch(cmd){
+  case 'sound':
+   enabled=!enabled;write('derzhavy.sound',enabled?'1':'0');
+   if(enabled){audioStart();sound('notice')}else if(audio)audio.suspend().catch(()=>{});
+   if(modal==='settings')dialog('settings');renderHeader();return;
+  case 'settings':case 'list':case 'help':case 'new':case 'war':case 'ad':dialog(cmd);return;
+  case 'dismiss':dialog('');return;
+  case 'mode':mode=k;renderHeader();draw();return;
+  case 'prev':case 'next':pick((selected+(cmd==='prev'?17:1))%18);return;
+  case 'select':dialog('');pick(k);return;
+  case 'plus':zoomAt(zoom*1.28);return;
+  case 'minus':zoomAt(zoom/1.28);return;
+  case 'focus':centerCountry();return;
+  case 'resetMap':dialog('');zoom=1;resize(true);return;
+  case 'begin':
+   G=makeWorld(selected);province=selected;mode=0;view='';zoom=1;tabTarget=nations[selected].adj[0];
+   document.body.classList.add('playing');log('Начало кампании. '+nations[selected].name+' выбирает свой путь.');
+   refresh();resize(true);focusIfHidden(selected);save();
+   toast(storageOK?'Кампания на паузе. Выберите скорость времени.':'Сохранения недоступны в этом браузере.');return;
+  case 'restart':
+   await showFullscreenAd();
+   G=null;view='';selected=0;mode=0;zoom=1;hover=-1;
+   document.body.classList.remove('playing');dialog('');$('#toast').hidden=true;
+   refresh();resize(true);return;
+  case 'save':save();dialog('');toast(storageOK?'Игра сохранена':'Браузер заблокировал хранилище');return;
+  case 'continue':G.end='';dialog('');break;
+  case 'page':
+   if(arg==='dip'&&view!=='dip')selected=capital(G.me);
+   panelTo(view===arg?'':arg);return;
+  case 'closePanel':panelTo('');return;
+  case 'allDip':selected=capital(G.me);panelTo('dip');return;
+  case 'foreign':pick(k,true);return;
+  case 'wars':{
+   let i=partners(G.me,'war')[0];if(i!==undefined)pick(lands(i).find(j=>border(G.me,j)!==undefined)??capital(i),true);return
+  }
+  case 'speed':changeSpeed(k);return;
+  case 'tax':s.tax=k;break;
+  case 'build':
+   if(own(province)&&build(province,k))toast('В очереди · '+buildings[k][0]);break;
+  case 'cancel':{
+   let p=G.prov[province],o=p.q[k];if(!o||!own(province))return;
+   s.money+=o.cost*o.remain/buildings[o.k][3];p.q.splice(k,1);break
+  }
+  case 'law':
+   if(s.pp<35||s.laws[k]===v)return;
+   s.laws[k]=v;s.pp-=35;
+   if(k===1&&v&&!s.mobilized){s.mobilized=true;s.manpower+=80}
+   log('Принят закон «'+policies[k][2+v][0]+'».',true);break;
+  case 'research':
+   if(research(G.me,k))log('Изучено — '+techs[k][2][s.lvl[k]-1]+'.',true);break;
+  case 'hire':
+   if(recruit(G.me,k))toast('Сформирована дивизия · '+divisions[k][0]);break;
+  case 'deploy':if(border(G.me,k)!==undefined&&!s.attack){s.front=k;s.prepared=k;toast('Войска на границе. Сила наступления +10%.')}break;
+  case 'defend':
+   if(!s.attack){s.prepared=null;s.front=Number.isInteger(k)&&own(k)?k:province;toast('Усилена оборона · '+nations[s.front].name)}break;
+  case 'stop':s.attack=null;s.front=null;s.prepared=null;break;
+  case 'attack':if(attack(G.me,k))log('Началось наступление · '+nations[k].name);break;
+  case 'dip':dipAct(k);break;
+  case 'confirmWar':
+   dialog('');if(s.pp>=25&&declare(G.me,owner(selected)))s.pp-=25;break;
+  case 'peace':{
+   const i=owner(selected),t=treaty(G.me,i);
+   if(t.war&&s.pp>=35&&G.day-t.since>=20){s.pp-=35;truce(G.me,i);log('Заключён мир · '+nations[i].name,true)}
+   break
+  }
+  case 'choose':choose(k);dialog('');break;
+  case 'grant':if(modal!=='ad')return;dialog('');await grant();return;
+ }
+ refresh();save()
+}
+document.addEventListener('click',e=>{
+ if(suspended())return;
+ let button=e.target.closest('button[data-act]');
+ if(button&&!button.disabled){
+  if(button.dataset.act!=='sound'){audioStart();sound()}
+  act(button.dataset.act)
+ }else if(e.target===$('#layer')&&!['event','end'].includes(modal))dialog('')
+});
+document.addEventListener('change',e=>{
+ if(suspended()||!G||!e.target.dataset.select)return;
+ let i=Number(e.target.value);selected=i;
+ if(e.target.dataset.select==='province')province=i;else tabTarget=i;
+ centerCountry(i);refresh()
+});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{
+ if(suspended()||e.target.tagName==='SELECT'||e.repeat)return;
+ if(e.key==='Escape'){if(modal)act('dismiss');else if(view)panelTo('');else dialog('settings');return}
+ if(modal)return;
+ if(e.code==='Space'&&G){e.preventDefault();changeSpeed(G.speed?0:prevSpeed)}
+ if(G&&['0','1','2','3'].includes(e.key))changeSpeed(+e.key);
+ if(!G&&['ArrowLeft','ArrowRight'].includes(e.key))act(e.key==='ArrowLeft'?'prev':'next');
+ if(e.key==='+'||e.key==='=')act('plus');if(e.key==='-')act('minus')
+});
+const pointers=new Map();
+let moved=false,startPoint=null;
+const pos=e=>[e.clientX,e.clientY-canvas.getBoundingClientRect().top];
+function hideTip(){
+ $('#tip').hidden=true;
+ if(hover!==-1){hover=-1;draw()}
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(suspended()||e.button!==0||modal)return;
+ audioStart();canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,pos(e));
+ if(pointers.size===1){startPoint=pos(e);moved=false}else moved=true;
+ hideTip();canvas.style.cursor='grabbing'
+});
+function gesture(){
+ let [a,b]=pointers.values();
+ if(!b)return [...a,0];
+ return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]
+}
+canvas.addEventListener('pointermove',e=>{
+ const [x,y]=pos(e);
+ if(modal||suspended())return;
+ if(pointers.has(e.pointerId)){
+  let [u,v,d]=gesture();pointers.set(e.pointerId,[x,y]);
+  if(Math.hypot(x-startPoint[0],y-startPoint[1])>5)moved=true;
+  if(!moved)return;
+  let [a,b,l]=gesture();
+  camX-=(a-u)/scale;camY-=(b-v)/scale;bound();
+  if(d>2&&l>2)zoomAt(zoom*l/d,a,b);else draw();
+ }else if(e.pointerType==='mouse'&&!modal){
+  let j=hit(x,y);
+  if(j!==hover){hover=j;draw()}
+  canvas.style.cursor=j<0?'grab':'pointer';
+  let tip=$('#tip');tip.hidden=j<0;
+  if(j<0)return;
+  let i=owner(j),gdp=G?economy(i).gdp:nations[i].gdp;
+  tip.innerHTML=`<b>${nations[j].name}</b> ${i===j?'':'· '+nations[i].name}<br><small>${num(gdp,1)} млрд $ · ${count(i)} див.${own(j)?'':' · Отношения '+sign(rel(player(),i))}</small>`;
+  tip.style.left=clamp(x+16,5,cw-tip.offsetWidth-5)+'px';tip.style.top=Math.min(innerHeight-70,e.clientY+16)+'px'
+ }
+});
+canvas.addEventListener('pointerleave',hideTip);
+function release(e){
+ if(!pointers.has(e.pointerId))return;
+ pointers.delete(e.pointerId);
+ if(!pointers.size){
+  canvas.style.cursor='grab';
+  if(!suspended()&&!moved&&e.type==='pointerup'&&!modal){sound();pick(hit(...pos(e)))}
+ }
+}
+for(let ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,release);
+canvas.addEventListener('wheel',e=>{e.preventDefault();if(suspended()||modal)return;hideTip();zoomAt(zoom*Math.exp(-clamp(e.deltaY,-220,220)*.0017),...pos(e))},{passive:false});
+window.addEventListener('resize',()=>{renderHeader();renderPanel();resize()});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){save();pointers.clear()}
+ else if(document.hasFocus())hold('blur',false);
+ updateActivity()
+});
+window.addEventListener('blur',()=>hold('blur',true));
+window.addEventListener('focus',()=>hold('blur',false));
+window.addEventListener('pagehide',()=>hold('page',true));
+window.addEventListener('pageshow',()=>hold('page',false));
+// В некоторых встроенных браузерах первое касание возвращает фокус без события focus.
+document.addEventListener('pointerdown',e=>{
+ if(e.isTrusted&&!document.hidden)hold('blur',false)
+},true);
+window.addEventListener('storage',e=>{
+ if(e.key===storagePrefix+GRANT_KEY&&e.newValue){
+  grantAt=Math.max(grantAt,Number(e.newValue)||0);
+  if(G&&view==='econ'&&!G.end)renderPanel()
+ }
+});
+$('#compass').innerHTML=compass();
+$('#controls').innerHTML=ib('plus','plus','Приблизить')+ib('minus','minus','Отдалить')+ib('focus','focus','К выбранной стране');
+restore();
+if(G){
+ document.body.classList.add('playing');
+ province=selected;tabTarget=nations[selected].adj[0]
+}
+refresh();resize(true);
+if(G)focusIfHidden(selected);
+connectPlatform();
+let last=performance.now(),elapsed=0,grantSecond=-1;
+setInterval(()=>{
+ const t=performance.now(),dt=Math.min(400,t-last);last=t;
+ if(!G||modal||suspended())return;
+ if(view==='econ'&&grantSecond!==Math.max(0,Math.ceil((grantAt-Date.now())/1000))){
+  grantSecond=Math.max(0,Math.ceil((grantAt-Date.now())/1000));renderPanel()
+ }
+ if(!G.speed)return;
+ elapsed+=dt*G.speed;
+ if(elapsed>=620){
+  elapsed-=620;tick();refresh();save();
+  if(G.day%7===0&&partners(G.me,'war').length&&idList.some(i=>faction(i).attack&&(i===G.me||own(faction(i).attack.target))))sound('war')
+ }
+},70);
+})();
+</script>
+</body>
+</html>
